@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>java语言中的锁 | 骐骏的博客</title>
+<meta name="description" content="围绕Java集合线程安全，介绍同步关键字、集合工具与并发容器，对比同步锁和显式锁在实现、释放、中断、公平性及条件唤醒上的差异，并梳理公平、可重入、共享、自旋等锁类型及实现原理。">
+<meta name="author" content="骐骏">
+
+<meta name="google-site-verification" content="l9PeDT2yGZvmri323P6l3gfVlPlCEqwLaGb5OdyE2WI">
+
+
+<meta name="msvalidate.01" content="34E0689AD344D914C2452BF6DF21D2C3">
+
+
+<meta name="baidu-site-verification" content="codeva-5ZxEYrkE4x">
+
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0a09" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://blog.full-stacker.com/2019/05/27/java%E8%AF%AD%E8%A8%80%E4%B8%AD%E7%9A%84%E9%94%81-1/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="骐骏的博客">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="java语言中的锁">
+<meta property="og:description" content="围绕Java集合线程安全，介绍同步关键字、集合工具与并发容器，对比同步锁和显式锁在实现、释放、中断、公平性及条件唤醒上的差异，并梳理公平、可重入、共享、自旋等锁类型及实现原理。">
+<meta property="og:url" content="https://blog.full-stacker.com/2019/05/27/java%E8%AF%AD%E8%A8%80%E4%B8%AD%E7%9A%84%E9%94%81-1/">
+<meta property="og:image" content="https://blog.full-stacker.com/images/avatar.jpg">
+
+<meta property="article:published_time" content="2019-05-27T21:39:34.000Z">
+<meta property="article:modified_time" content="2019-05-27T21:39:34.000Z">
+<meta property="article:author" content="骐骏">
+
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="java语言中的锁">
+<meta name="twitter:description" content="围绕Java集合线程安全，介绍同步关键字、集合工具与并发容器，对比同步锁和显式锁在实现、释放、中断、公平性及条件唤醒上的差异，并梳理公平、可重入、共享、自旋等锁类型及实现原理。">
+<meta name="twitter:image" content="https://blog.full-stacker.com/images/avatar.jpg">
+
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"java语言中的锁","description":"围绕Java集合线程安全，介绍同步关键字、集合工具与并发容器，对比同步锁和显式锁在实现、释放、中断、公平性及条件唤醒上的差异，并梳理公平、可重入、共享、自旋等锁类型及实现原理。","datePublished":"2019-05-27T21:39:34.000Z","dateModified":"2019-05-27T21:39:34.000Z","author":{"@type":"Person","name":"骐骏","url":"https://blog.full-stacker.com"},"publisher":{"@type":"Person","name":"骐骏","url":"https://blog.full-stacker.com"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://blog.full-stacker.com/2019/05/27/java%E8%AF%AD%E8%A8%80%E4%B8%AD%E7%9A%84%E9%94%81-1/"},"url":"https://blog.full-stacker.com/2019/05/27/java%E8%AF%AD%E8%A8%80%E4%B8%AD%E7%9A%84%E9%94%81-1/","image":"https://blog.full-stacker.com/images/avatar.jpg","inLanguage":"zh-CN","keywords":"java, 重入锁, 锁, 自旋锁"}</script>
+
+
+<link rel="icon" href="/favicon.ico">
+<link rel="alternate" type="application/atom+xml" title="骐骏的博客" href="/atom.xml">
+<link rel="alternate" type="text/markdown" title="llms.txt" href="/llms.txt">
+
+
+<script>(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.dataset.theme=t}catch(e){}})()</script>
+
+
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-webfont@1.7.0/style.css" media="print" onload="this.media='all'">
+
+<link rel="stylesheet" href="/css/main.css?v=my9sgmiw">
+
+
+<style>:root{--font-heading:"LXGW WenKai Screen",var(--font-heading-fallback)}</style>
+
+<script>window.__QJ={"root":"/","search":"/search.xml","utterances":{"repo":"iqijun/iqijun.github.io","issueTerm":"pathname"}}</script>
+
+<script>
+(function () {
+  if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') return;
+  
+  var googleId = "GTM-WWGNZB77";
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+  window.gtag('js', new Date());
+  var ga = document.createElement('script');
+  ga.async = true;
+  
+  ga.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(googleId);
+  
+  document.head.appendChild(ga);
+  
+  
+  var baiduId = "512e75c4fc0966bc5bcd6fe659edc316";
+  window._hmt = window._hmt || [];
+  var hm = document.createElement('script');
+  hm.async = true;
+  hm.src = 'https://hm.baidu.com/hm.js?' + encodeURIComponent(baiduId);
+  document.head.appendChild(hm);
+  
+})();
+</script>
+
+
+<meta name="generator" content="Hexo 8.1.1"></head>
+<body class="is-post">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header" id="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="骐骏的博客">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">骐骏的博客</span>
+    </a>
+
+    <nav class="nav" id="nav" aria-label="主导航">
+      
+        <a class="nav-link" href="/">首页</a>
+      
+        <a class="nav-link" href="/archives/">归档</a>
+      
+        <a class="nav-link" href="/categories/">分类</a>
+      
+        <a class="nav-link" href="/tags/">标签</a>
+      
+        <a class="nav-link" href="/about/">关于</a>
+      
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn" id="search-open" type="button" aria-label="搜索（按 / 键）" title="搜索（/）">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </button>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="切换深色模式" title="切换深色模式">
+        <svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="菜单" aria-expanded="false" aria-controls="nav">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+</header>
+
+  <main id="main" class="site-main">
+    
+<article class="post">
+  <header class="container post-header">
+    
+    <h1 class="post-title">java语言中的锁</h1>
+
+    <div class="post-meta">
+      <time datetime="2019-05-27T21:39:34.000Z">2019-05-27</time>
+      
+      <span class="dot">·</span><span>2456 字</span>
+      <span class="dot">·</span><span>7 分钟阅读</span>
+      
+        <span class="dot">·</span><span id="busuanzi_container_page_pv" style="display:none">阅读 <span id="busuanzi_value_page_pv"></span></span>
+      
+    </div>
+
+    
+      <p class="post-lede">围绕Java集合线程安全，介绍同步关键字、集合工具与并发容器，对比同步锁和显式锁在实现、释放、中断、公平性及条件唤醒上的差异，并梳理公平、可重入、共享、自旋等锁类型及实现原理。</p>
+    
+
+    
+    <ul class="tag-list">
+      
+        <li><a class="chip" href="/tags/java/">#java</a></li>
+      
+        <li><a class="chip" href="/tags/%E9%87%8D%E5%85%A5%E9%94%81/">#重入锁</a></li>
+      
+        <li><a class="chip" href="/tags/%E9%94%81/">#锁</a></li>
+      
+        <li><a class="chip" href="/tags/%E8%87%AA%E6%97%8B%E9%94%81/">#自旋锁</a></li>
+      
+    </ul>
+    
+  </header>
+
+  <div class="container post-layout">
+    <div class="post-main">
+      <div class="prose" id="post-content"><ol>
+<li>从java的集合线程安全开始说起
+
+<ol>
+<li>平时经常使用的集合类如ArrayList,LinkedList,HashSet等以及Map都是线程不安全的，如果进行多线程操作会出现线程安全问题，那么java是如何解决这些常用类的线程安全问题呢</li>
+<li>几个常用的保证集合类线程安全的方法
+
+<ol>
+<li>使用synchronized关键字  </li>
+<li>使用Collections提供的工具方法保证线程安全，底层还是使用Synchronized关键字
+
+<p>Collections.synchronizedCollection(list)<br>Collections.synchronizedList()<br>Collections.synchronizedSet();<br>Collections.synchronizedMap();</p></li></p>
+<li><p>使用juc包中的提供的集合类：
+
+<p>CopyOnWriteArrayList<br>CopyOnWriteArraySet<br>ConcurrentHashMap</p>
+<p>copyOnWrit类在新增元素的时候，会将add方法加锁，防止其他线程调用add方法时产生线程不安全问题。在加锁后，回将底层保存元素的数组copy一份，并利用这个拷贝的副本创建一个新的数组，然后将要追加的元素放到新数组中, 最后保存元素的数组指向包含要追加元素的新数组,然后解锁</p></li></p>
+</ol></li>
+</ol></li>
+<li><p>使用锁和synchronized来保证线程安全的对比
+
+<ol>
+<li>原始构成
+
+<ol>
+<li>synchronized是java的关键字，是在jvm层面的实现，底层利用moniter实现
+
+<ol>
+<li>jvm层面在进入被synchronized块包围的代码块是执行 moniterenter命令，跳出时执行moniterexit命令</li>
+</ol></li>
+<li>lock是在语言层面的实现，它是在jdk5之后新出现的一个java类</li>
+</ol></li>
+<li>使用方法
+
+<ol>
+<li>使用synchronized关键字不需要用户手动释放锁，即使代码出现异常锁也会被释放</li>
+<li>使用lock需要手动释放锁，否则会出现死锁情况；配合try--catch-finally代码块使用lock，unlock加锁，释放锁</li>
+</ol></li>
+<li>等待是否可中断
+
+<ol>
+<li>synchronized的不能被中断，一旦进入synchronized代码块，代码要不正常执行完，要么出现异常跳出代码块</li>
+<li>使用lock可以出现中断</li>
+</ol></li>
+<li>是否是公平锁
+
+<ol>
+<li>synchronized为非公平锁</li>
+<li>lock可以是公平锁也可以是非公平锁，默认是非公平锁</li>
+</ol></li>
+<li>锁绑定多个条件condition
+
+<ol>
+<li>lock可以实现分组唤醒，可以精确唤醒需要唤醒的线程，而synchronized要么唤醒一个线程要么唤醒全部线程，无法精确控制
+lock绑定多条件示例代码见 <a href="https://github.com/iqijun/javastudy/tree/master/src/main/java/com/fullstacker/study/course/concurrent/ReentrantLockDemo.java">iqijun/javastudy</a></li>
+</ol></li>
+</ol></li>
+<li>java中锁的分类
+
+<ol>
+<li>公平锁和非公平锁
+
+<ol>
+<li>公平锁是指按申请锁的顺序来获得锁</li>
+<li>非公平锁是指随机抢占锁，而不是按照顺序获得</li>
+<li>非公平锁可能会造成优先级反转问题和饥饿现象（线程长时间获取不到锁），但非公平锁的吞吐量比较大</li>
+<li>ReentrantLock默认为非公平锁，synchronized也是非公平锁</li>
+</ol></li>
+<li>可重入锁（递归锁）
+
+<ol>
+<li>可重入锁是指当线程获得了外层方法的锁之后，也可以进入到需要相同锁的内部方法。而不需要在进入到内部方法时重新获取锁。</li>
+<li>比如
+
+<pre><code>/**
+ * @program: course
+ * @description: 重入锁演示
+ * 重入锁又叫递归锁，当线程在外城方法中获得到锁以后，它边默认可以进入到需要相同锁的内部方法中
+ * 如示例中methodA和methodB都需要获得lock，当线程在进入到methodA中时获取到lock，那边它便可以顺利进入到methodB中
+ * 而不需要在进入到methodB的时候重新获取锁
+ * @author: xingguishuai
+ * @create: 2019-05-25 14:45
+ */
+public class ReentredLockDemo {
+
+    Lock lock  = new ReentrantLock();
+
+    public static  void main(String[] args){
+       final   ReentredLockDemo reentredLockDemo = new ReentredLockDemo();
+        for (int i = 0; i &lt; 10; i++) {
+            new Thread(new Runnable() {
+                @Override
+                public void run() {
+                    reentredLockDemo.methodA();
+                }
+            },"Thread_"+i).start();
+        }
+    }
+
+
+    public void methodA(){
+        lock.lock();
+        try {
+            System.out.println(Thread.currentThread().getName()+"进入mthodA,获得到锁");
+            methodB();
+        }catch (Exception e){
+
+        }finally {
+            lock.unlock();
+        }
+
+    }
+
+    public  void methodB(){
+        lock.lock();
+        try {
+            System.out.println(Thread.currentThread().getName()+"进入mthodB,获得到锁");
+        }catch (Exception e){
+
+        }finally {
+            lock.unlock();
+        }
+    }
+
+}
+</code></pre></li>
+<li>可重入锁的好处是可以有效避免死锁现象。这是因为减少了锁抢占</p></li>
+<li><p>ReentrantLock,synchronized都是可重入锁</p></li>
+</ol></li>
+<li><p>独享锁、共享锁
+
+<ol>
+<li>独享锁是指该锁一次只能被一个线程所持有。共享锁是指该锁可被多个线程所持有。
+
+<p>ReentrantLock,synchronized都是独享锁，ReadWriteLock的readLock是共享锁</p>
+<ol>
+<li>共享锁和不加锁的区别</li>
+</ol>
+
+<p>加的共享锁之后，就不能再次加独享锁。可以实现多条线程去读，但读的同时不能有写操作</p></li></p>
+</ol></li>
+<li><p>自旋锁
+
+<p>自旋锁是指在线程获取锁不成功的时候，不会将线程阻塞，而是通过不断的重试来获取锁.</p>
+<p>自旋锁的好处是减少了线程上下文切换的消耗</p>
+<p>但由于自旋锁通过循环不停的尝试获取锁，会造成cpu的消耗</p></li></p>
+</ol></li>
+<li><p>java中锁的实现原理</p></li>
+</ol>
+
+<p>java中锁是完全利用java语言实现的，它的实现利用了cas原理和AbstractQueuedSynchronizerl类</div>
+
+      <footer class="post-footer">
+        
+        <p class="post-actions">
+          <a class="btn-ghost" href="/2019/05/27/java%E8%AF%AD%E8%A8%80%E4%B8%AD%E7%9A%84%E9%94%81-1/index.md" download="java语言中的锁.md">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>
+            下载 Markdown
+          </a>
+        </p>
+        
+
+        
+        
+        <nav class="related-posts" aria-label="相关文章">
+          <h2 class="related-title">相关文章</h2>
+          <ul>
+            
+              <li><a href="/2017/02/28/java%E5%A4%9A%E7%BA%BF%E7%A8%8B%E4%B9%8Bsynchronized-1/">java多线程之synchronized</a></li>
+            
+              <li><a href="/2019/05/20/CAS%E9%97%AE%E9%A2%98%E7%AE%80%E8%BF%B0-1/">CAS问题简述</a></li>
+            
+              <li><a href="/2019/01/30/%E6%97%A0%E6%B3%95%E9%80%9A%E8%BF%879300%E7%AB%AF%E5%8F%A3%E8%BF%9E%E6%8E%A5%E8%BF%9C%E7%A8%8Bes%E9%9B%86%E7%BE%A4-1/">无法通过9300端口连接远程es集群</a></li>
+            
+          </ul>
+        </nav>
+        
+
+        
+        <nav class="post-nav" aria-label="上下篇">
+          
+            <a class="post-nav-item prev" href="/2019/06/29/%E7%83%82%E7%AC%94%E5%A4%B4%E4%B9%9F%E9%9C%80%E8%A6%81%E5%B8%B8%E7%BF%BB%E5%87%BA%E6%9D%A5%E7%94%A8%E7%94%A8%E5%95%8A-1/" rel="prev">
+              <span class="label">← 上一篇</span><span class="name">烂笔头也需要常翻出来用用啊</span>
+            </a>
+          
+          
+            <a class="post-nav-item next" href="/2019/05/20/CAS%E9%97%AE%E9%A2%98%E7%AE%80%E8%BF%B0-1/" rel="next">
+              <span class="label">下一篇 →</span><span class="name">CAS问题简述</span>
+            </a>
+          
+        </nav>
+        
+
+        
+<section class="comments" id="comments" aria-label="评论">
+  <h2 class="comments-title">评论</h2>
+  <div id="utterances-host" class="utterances-host">
+    <noscript>启用 JavaScript 后才能查看评论。</noscript>
+  </div>
+</section>
+
+
+      </footer>
+    </div>
+
+    
+  </div>
+</article>
+
+  </main>
+  <footer class="site-footer">
+  <div class="container footer-inner">
+    <p>
+      © 2016 – 2026
+      骐骏
+      
+    </p>
+    <p class="footer-links">
+      <a href="/atom.xml">RSS</a>
+      <a href="/sitemap.xml">站点地图</a>
+      <a href="/llms.txt">llms.txt</a>
+      <span class="dot">·</span>
+      <span>Powered by <a href="https://hexo.io" target="_blank" rel="noopener">Hexo</a></span>
+    </p>
+    
+    <p class="footer-stats">
+      <span id="busuanzi_container_site_pv" style="display:none">总访问 <span id="busuanzi_value_site_pv"></span> 次</span>
+      <span id="busuanzi_container_site_uv" style="display:none">访客 <span id="busuanzi_value_site_uv"></span> 人</span>
+    </p>
+    
+  </div>
+</footer>
+
+<button class="to-top" id="to-top" type="button" aria-label="回到顶部" hidden>
+  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 14 6-6 6 6"/></svg>
+</button>
+
+<div class="search" id="search" role="dialog" aria-modal="true" aria-label="站内搜索" hidden>
+  <div class="search-backdrop" data-close></div>
+  <div class="search-panel">
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="search-input" type="search" placeholder="搜索文章标题和正文…" autocomplete="off" spellcheck="false" aria-label="搜索关键词">
+      <kbd>Esc</kbd>
+    </div>
+    <div class="search-status" id="search-status" aria-live="polite"></div>
+    <ul class="search-results" id="search-results"></ul>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox" hidden><img alt=""></div>
+
+
+<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+
+
+  <script src="/js/main.js?v=my9sgmiw" defer></script>
+</body>
+</html>

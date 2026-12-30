@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>搭建android studio环境遇到的坑儿 | 骐骏的博客</title>
+<meta name="description" content="搭建AS环境常遇SDK连接失败、HAXM需开启BIOS虚拟化、ADB端口被助手占用、Git因SSL证书报错等问题，可通过替代SDK、开启虚拟化、卸载助手或关闭SSL校验解决。">
+<meta name="author" content="骐骏">
+
+<meta name="google-site-verification" content="l9PeDT2yGZvmri323P6l3gfVlPlCEqwLaGb5OdyE2WI">
+
+
+<meta name="msvalidate.01" content="34E0689AD344D914C2452BF6DF21D2C3">
+
+
+<meta name="baidu-site-verification" content="codeva-5ZxEYrkE4x">
+
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0a09" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://blog.full-stacker.com/2016/02/06/%E6%90%AD%E5%BB%BAandroid%20studio%E7%8E%AF%E5%A2%83%E9%81%87%E5%88%B0%E7%9A%84%E5%9D%91%E5%84%BF-1/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="骐骏的博客">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="搭建android studio环境遇到的坑儿">
+<meta property="og:description" content="搭建AS环境常遇SDK连接失败、HAXM需开启BIOS虚拟化、ADB端口被助手占用、Git因SSL证书报错等问题，可通过替代SDK、开启虚拟化、卸载助手或关闭SSL校验解决。">
+<meta property="og:url" content="https://blog.full-stacker.com/2016/02/06/%E6%90%AD%E5%BB%BAandroid%20studio%E7%8E%AF%E5%A2%83%E9%81%87%E5%88%B0%E7%9A%84%E5%9D%91%E5%84%BF-1/">
+<meta property="og:image" content="https://blog.full-stacker.com/images/avatar.jpg">
+
+<meta property="article:published_time" content="2016-02-06T00:29:39.000Z">
+<meta property="article:modified_time" content="2016-02-13T15:29:01.000Z">
+<meta property="article:author" content="骐骏">
+
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="搭建android studio环境遇到的坑儿">
+<meta name="twitter:description" content="搭建AS环境常遇SDK连接失败、HAXM需开启BIOS虚拟化、ADB端口被助手占用、Git因SSL证书报错等问题，可通过替代SDK、开启虚拟化、卸载助手或关闭SSL校验解决。">
+<meta name="twitter:image" content="https://blog.full-stacker.com/images/avatar.jpg">
+
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"搭建android studio环境遇到的坑儿","description":"搭建AS环境常遇SDK连接失败、HAXM需开启BIOS虚拟化、ADB端口被助手占用、Git因SSL证书报错等问题，可通过替代SDK、开启虚拟化、卸载助手或关闭SSL校验解决。","datePublished":"2016-02-06T00:29:39.000Z","dateModified":"2016-02-13T15:29:01.000Z","author":{"@type":"Person","name":"骐骏","url":"https://blog.full-stacker.com"},"publisher":{"@type":"Person","name":"骐骏","url":"https://blog.full-stacker.com"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://blog.full-stacker.com/2016/02/06/%E6%90%AD%E5%BB%BAandroid%20studio%E7%8E%AF%E5%A2%83%E9%81%87%E5%88%B0%E7%9A%84%E5%9D%91%E5%84%BF-1/"},"url":"https://blog.full-stacker.com/2016/02/06/%E6%90%AD%E5%BB%BAandroid%20studio%E7%8E%AF%E5%A2%83%E9%81%87%E5%88%B0%E7%9A%84%E5%9D%91%E5%84%BF-1/","image":"https://blog.full-stacker.com/images/avatar.jpg","inLanguage":"zh-CN","keywords":"android, android studio"}</script>
+
+
+<link rel="icon" href="/favicon.ico">
+<link rel="alternate" type="application/atom+xml" title="骐骏的博客" href="/atom.xml">
+<link rel="alternate" type="text/markdown" title="llms.txt" href="/llms.txt">
+
+
+<script>(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.dataset.theme=t}catch(e){}})()</script>
+
+
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-webfont@1.7.0/style.css" media="print" onload="this.media='all'">
+
+<link rel="stylesheet" href="/css/main.css?v=my9sgmj9">
+
+
+<style>:root{--font-heading:"LXGW WenKai Screen",var(--font-heading-fallback)}</style>
+
+<script>window.__QJ={"root":"/","search":"/search.xml","utterances":{"repo":"iqijun/iqijun.github.io","issueTerm":"pathname"}}</script>
+
+<script>
+(function () {
+  if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') return;
+  
+  var googleId = "GTM-WWGNZB77";
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+  window.gtag('js', new Date());
+  var ga = document.createElement('script');
+  ga.async = true;
+  
+  ga.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(googleId);
+  
+  document.head.appendChild(ga);
+  
+  
+  var baiduId = "512e75c4fc0966bc5bcd6fe659edc316";
+  window._hmt = window._hmt || [];
+  var hm = document.createElement('script');
+  hm.async = true;
+  hm.src = 'https://hm.baidu.com/hm.js?' + encodeURIComponent(baiduId);
+  document.head.appendChild(hm);
+  
+})();
+</script>
+
+
+<meta name="generator" content="Hexo 8.1.1"></head>
+<body class="is-post">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header" id="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="骐骏的博客">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">骐骏的博客</span>
+    </a>
+
+    <nav class="nav" id="nav" aria-label="主导航">
+      
+        <a class="nav-link" href="/">首页</a>
+      
+        <a class="nav-link" href="/archives/">归档</a>
+      
+        <a class="nav-link" href="/categories/">分类</a>
+      
+        <a class="nav-link" href="/tags/">标签</a>
+      
+        <a class="nav-link" href="/about/">关于</a>
+      
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn" id="search-open" type="button" aria-label="搜索（按 / 键）" title="搜索（/）">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </button>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="切换深色模式" title="切换深色模式">
+        <svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="菜单" aria-expanded="false" aria-controls="nav">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+</header>
+
+  <main id="main" class="site-main">
+    
+<article class="post">
+  <header class="container post-header">
+    
+    <h1 class="post-title">搭建android studio环境遇到的坑儿</h1>
+
+    <div class="post-meta">
+      <time datetime="2016-02-06T00:29:39.000Z">2016-02-06</time>
+      
+        <span class="dot">·</span><span>更新于 <time datetime="2016-02-13T15:29:01.000Z">2016-02-13</time></span>
+      
+      <span class="dot">·</span><span>1309 字</span>
+      <span class="dot">·</span><span>4 分钟阅读</span>
+      
+        <span class="dot">·</span><span id="busuanzi_container_page_pv" style="display:none">阅读 <span id="busuanzi_value_page_pv"></span></span>
+      
+    </div>
+
+    
+      <p class="post-lede">搭建AS环境常遇SDK连接失败、HAXM需开启BIOS虚拟化、ADB端口被助手占用、Git因SSL证书报错等问题，可通过替代SDK、开启虚拟化、卸载助手或关闭SSL校验解决。</p>
+    
+
+    
+    <ul class="tag-list">
+      
+        <li><a class="chip" href="/tags/android/">#android</a></li>
+      
+        <li><a class="chip" href="/tags/android-studio/">#android studio</a></li>
+      
+    </ul>
+    
+  </header>
+
+  <div class="container post-layout">
+    <div class="post-main">
+      <div class="prose" id="post-content"><p>AS简介<br>经过2年时间的研发，Google终于正式发布了面向Android开发者的集成开发环境Android Studio 1.2（稳定版）。Android Studio是Google开发的一款面向Android开发者的IDE，支持Windows、Mac、Linux等操作系统，基于流行的Java语言集成开发环境IntelliJ搭建而成。该IDE在2013年5月的Google I&#x2F;O开发者大会上首次露面，当时的测试版各种莫名其妙的Bug，但是14年12月8日发布的版本是稳定版。Android Studio 1.0推出后，Google官方将逐步放弃对原来主要的Eclipse ADT的支持，并为Eclipse用户提供了工程迁移的解决办法。不过相信作为Developer的你上手AS 1.0以后你再也不愿意使用原来苦逼的Eclipse+ADT了，你会被AS的各种强大所吸引。</p>
+<p>———————我是分割线，第一段是抄来的————————</p>
+<p>如上段所说，坊间传言AS很牛，学android 我就从搭建android studio环境开始的。具体搭建过程不在详细记述，单表一下遇到的几个问题。</p>
+<p>坑1.SDK Manager无法连接到google.com<br>不多说，一直没明白天朝的墙为啥会把一些技术的东西都给墙掉。<br>解决方法1.购买vpn<br>解决方法2.百度出来的方法，更改host文件，理论上行的通，但是总有些IP是不通的。。。。。看运气咯</p>
+<p>解决方法3.<a href="http://androiddevtools.cn/">http://androiddevtools.cn/</a><br>解决方法4.找有sdk的人拷贝一下<br>坑2.HAXM 安装<br>由于坑1的存在，我直接搜索的HAXM下载的<br>安装过程中报 Intel Excute disabled Bit(xd) is not turn on错误<br><img class="alignnone" title="Intel Excute disabled Bit(xd) is not turn on错误" src="http://images.cnitblog.com/blog/128883/201502/281320524081895.jpg" alt="Intel Excute disabled Bit(xd) is not turn on错误" width="500" height="383"  loading="lazy" decoding="async"><br>此时，需要修改电脑的bios设置，进入bios,configuration–&gt;intel virtual technology 选为enabled，此处不同型号的电脑可能有不同，要找到自己电脑上intel virtual technology 置为enabled即可<br>坑3.无法连接到ADB<br>由于端口5037端口被占用，由于偶尔无法停掉一些助手类的软件，你懂的， 所以直接卸载掉吧。。。将电脑中手机助手类的软件卸载掉</p>
+<p>本着能多学点是就多学点的态度，我使用git进行版本控制，于是遇到了坑4。<br>坑4.<br><a href="http://qijunblog-wordpress.stor.sinaapp.com/uploads/2016/02/androidstudio_gitProblem.png"><img class="alignnone size-medium wp-image-13" title="androidstudio_gitProblem" src="http://qijunblog-wordpress.stor.sinaapp.com/uploads/2016/02/androidstudio_gitProblem-300x86.png" alt="unable to access https://github.com/iqijun/xxx.git" width="300" height="86"  loading="lazy" decoding="async"></a><br>而且在git bash中执行push命令是报<br>fatal: unable to access ‘<a href="https://github.com/iqijun/androidStudy.git/">https://github.com/iqijun/androidStudy.git/</a>‘: error setting certificate verify locations:<br>CAfile: D:&#x2F;code&#x2F;Git&#x2F;mingw64&#x2F;libexec&#x2F;ssl&#x2F;certs&#x2F;ca-bundle.crt<br>CApath: none<br>so，屏蔽掉了SSL证书验证。<br>在git 中执行git config –global http.sslVerify false</p>
+<p>之前学习git的时候并未遇到这个问题，搞不清我在什么地方设置错了，鉴于我只是自己练习，就把证书校验屏蔽掉吧。。。</p>
+</div>
+
+      <footer class="post-footer">
+        
+        <p class="post-actions">
+          <a class="btn-ghost" href="/2016/02/06/%E6%90%AD%E5%BB%BAandroid%20studio%E7%8E%AF%E5%A2%83%E9%81%87%E5%88%B0%E7%9A%84%E5%9D%91%E5%84%BF-1/index.md" download="搭建android studio环境遇到的坑儿.md">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>
+            下载 Markdown
+          </a>
+        </p>
+        
+
+        
+        
+        <nav class="related-posts" aria-label="相关文章">
+          <h2 class="related-title">相关文章</h2>
+          <ul>
+            
+              <li><a href="/2016/02/22/android%20fragment%E5%B1%8F%E5%B9%95%E6%97%8B%E8%BD%AC%E4%B8%8D%E6%89%A7%E8%A1%8ConConfigurationChanged%E6%96%B9%E6%B3%95-1/">android fragment屏幕旋转不执行onConfigurationChanged方法</a></li>
+            
+          </ul>
+        </nav>
+        
+
+        
+        <nav class="post-nav" aria-label="上下篇">
+          
+            <a class="post-nav-item prev" href="/2016/02/12/git%E5%AD%A6%E4%B9%A0/" rel="prev">
+              <span class="label">← 上一篇</span><span class="name">git学习</span>
+            </a>
+          
+          
+            <a class="post-nav-item next" href="/2016/02/02/%E7%AC%AC%E4%B8%80%E7%AF%87/" rel="next">
+              <span class="label">下一篇 →</span><span class="name">第一篇</span>
+            </a>
+          
+        </nav>
+        
+
+        
+<section class="comments" id="comments" aria-label="评论">
+  <h2 class="comments-title">评论</h2>
+  <div id="utterances-host" class="utterances-host">
+    <noscript>启用 JavaScript 后才能查看评论。</noscript>
+  </div>
+</section>
+
+
+      </footer>
+    </div>
+
+    
+  </div>
+</article>
+
+  </main>
+  <footer class="site-footer">
+  <div class="container footer-inner">
+    <p>
+      © 2016 – 2026
+      骐骏
+      
+    </p>
+    <p class="footer-links">
+      <a href="/atom.xml">RSS</a>
+      <a href="/sitemap.xml">站点地图</a>
+      <a href="/llms.txt">llms.txt</a>
+      <span class="dot">·</span>
+      <span>Powered by <a href="https://hexo.io" target="_blank" rel="noopener">Hexo</a></span>
+    </p>
+    
+    <p class="footer-stats">
+      <span id="busuanzi_container_site_pv" style="display:none">总访问 <span id="busuanzi_value_site_pv"></span> 次</span>
+      <span id="busuanzi_container_site_uv" style="display:none">访客 <span id="busuanzi_value_site_uv"></span> 人</span>
+    </p>
+    
+  </div>
+</footer>
+
+<button class="to-top" id="to-top" type="button" aria-label="回到顶部" hidden>
+  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 14 6-6 6 6"/></svg>
+</button>
+
+<div class="search" id="search" role="dialog" aria-modal="true" aria-label="站内搜索" hidden>
+  <div class="search-backdrop" data-close></div>
+  <div class="search-panel">
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="search-input" type="search" placeholder="搜索文章标题和正文…" autocomplete="off" spellcheck="false" aria-label="搜索关键词">
+      <kbd>Esc</kbd>
+    </div>
+    <div class="search-status" id="search-status" aria-live="polite"></div>
+    <ul class="search-results" id="search-results"></ul>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox" hidden><img alt=""></div>
+
+
+<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+
+
+  <script src="/js/main.js?v=my9sgmj9" defer></script>
+</body>
+</html>

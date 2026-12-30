@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>unix深入篇[博客搬家] | 骐骏的博客</title>
+<meta name="description" content="Unix管理基础涵盖定时器、用户与组和硬盘维护。cron定时任务可用crontab查看、编辑和加载；用户管理包括增删改用户、口令设置及配置文件维护；硬盘维护涉及空间查看、挂载卸载与格式化等操作。">
+<meta name="author" content="骐骏">
+
+<meta name="google-site-verification" content="l9PeDT2yGZvmri323P6l3gfVlPlCEqwLaGb5OdyE2WI">
+
+
+<meta name="msvalidate.01" content="34E0689AD344D914C2452BF6DF21D2C3">
+
+
+<meta name="baidu-site-verification" content="codeva-5ZxEYrkE4x">
+
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0a09" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://blog.full-stacker.com/2016/03/02/unix%E6%B7%B1%E5%85%A5%E7%AF%87%5B%E5%8D%9A%E5%AE%A2%E6%90%AC%E5%AE%B6%5D-1/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="骐骏的博客">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="unix深入篇[博客搬家]">
+<meta property="og:description" content="Unix管理基础涵盖定时器、用户与组和硬盘维护。cron定时任务可用crontab查看、编辑和加载；用户管理包括增删改用户、口令设置及配置文件维护；硬盘维护涉及空间查看、挂载卸载与格式化等操作。">
+<meta property="og:url" content="https://blog.full-stacker.com/2016/03/02/unix%E6%B7%B1%E5%85%A5%E7%AF%87%5B%E5%8D%9A%E5%AE%A2%E6%90%AC%E5%AE%B6%5D-1/">
+<meta property="og:image" content="https://blog.full-stacker.com/images/avatar.jpg">
+
+<meta property="article:published_time" content="2016-03-02T12:36:52.000Z">
+<meta property="article:modified_time" content="2016-03-02T12:36:52.000Z">
+<meta property="article:author" content="骐骏">
+
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="unix深入篇[博客搬家]">
+<meta name="twitter:description" content="Unix管理基础涵盖定时器、用户与组和硬盘维护。cron定时任务可用crontab查看、编辑和加载；用户管理包括增删改用户、口令设置及配置文件维护；硬盘维护涉及空间查看、挂载卸载与格式化等操作。">
+<meta name="twitter:image" content="https://blog.full-stacker.com/images/avatar.jpg">
+
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"unix深入篇[博客搬家]","description":"Unix管理基础涵盖定时器、用户与组和硬盘维护。cron定时任务可用crontab查看、编辑和加载；用户管理包括增删改用户、口令设置及配置文件维护；硬盘维护涉及空间查看、挂载卸载与格式化等操作。","datePublished":"2016-03-02T12:36:52.000Z","dateModified":"2016-03-02T12:36:52.000Z","author":{"@type":"Person","name":"骐骏","url":"https://blog.full-stacker.com"},"publisher":{"@type":"Person","name":"骐骏","url":"https://blog.full-stacker.com"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://blog.full-stacker.com/2016/03/02/unix%E6%B7%B1%E5%85%A5%E7%AF%87%5B%E5%8D%9A%E5%AE%A2%E6%90%AC%E5%AE%B6%5D-1/"},"url":"https://blog.full-stacker.com/2016/03/02/unix%E6%B7%B1%E5%85%A5%E7%AF%87%5B%E5%8D%9A%E5%AE%A2%E6%90%AC%E5%AE%B6%5D-1/","image":"https://blog.full-stacker.com/images/avatar.jpg","inLanguage":"zh-CN","keywords":"uninx常用命令"}</script>
+
+
+<link rel="icon" href="/favicon.ico">
+<link rel="alternate" type="application/atom+xml" title="骐骏的博客" href="/atom.xml">
+<link rel="alternate" type="text/markdown" title="llms.txt" href="/llms.txt">
+
+
+<script>(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.dataset.theme=t}catch(e){}})()</script>
+
+
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-webfont@1.7.0/style.css" media="print" onload="this.media='all'">
+
+<link rel="stylesheet" href="/css/main.css?v=my9sgmj9">
+
+
+<style>:root{--font-heading:"LXGW WenKai Screen",var(--font-heading-fallback)}</style>
+
+<script>window.__QJ={"root":"/","search":"/search.xml","utterances":{"repo":"iqijun/iqijun.github.io","issueTerm":"pathname"}}</script>
+
+<script>
+(function () {
+  if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') return;
+  
+  var googleId = "GTM-WWGNZB77";
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+  window.gtag('js', new Date());
+  var ga = document.createElement('script');
+  ga.async = true;
+  
+  ga.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(googleId);
+  
+  document.head.appendChild(ga);
+  
+  
+  var baiduId = "512e75c4fc0966bc5bcd6fe659edc316";
+  window._hmt = window._hmt || [];
+  var hm = document.createElement('script');
+  hm.async = true;
+  hm.src = 'https://hm.baidu.com/hm.js?' + encodeURIComponent(baiduId);
+  document.head.appendChild(hm);
+  
+})();
+</script>
+
+
+<meta name="generator" content="Hexo 8.1.1"></head>
+<body class="is-post">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header" id="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="骐骏的博客">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">骐骏的博客</span>
+    </a>
+
+    <nav class="nav" id="nav" aria-label="主导航">
+      
+        <a class="nav-link" href="/">首页</a>
+      
+        <a class="nav-link" href="/archives/">归档</a>
+      
+        <a class="nav-link" href="/categories/">分类</a>
+      
+        <a class="nav-link" href="/tags/">标签</a>
+      
+        <a class="nav-link" href="/about/">关于</a>
+      
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn" id="search-open" type="button" aria-label="搜索（按 / 键）" title="搜索（/）">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </button>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="切换深色模式" title="切换深色模式">
+        <svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="菜单" aria-expanded="false" aria-controls="nav">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+</header>
+
+  <main id="main" class="site-main">
+    
+<article class="post">
+  <header class="container post-header">
+    
+    <h1 class="post-title">unix深入篇[博客搬家]</h1>
+
+    <div class="post-meta">
+      <time datetime="2016-03-02T12:36:52.000Z">2016-03-02</time>
+      
+      <span class="dot">·</span><span>1747 字</span>
+      <span class="dot">·</span><span>5 分钟阅读</span>
+      
+        <span class="dot">·</span><span id="busuanzi_container_page_pv" style="display:none">阅读 <span id="busuanzi_value_page_pv"></span></span>
+      
+    </div>
+
+    
+      <p class="post-lede">Unix管理基础涵盖定时器、用户与组和硬盘维护。cron定时任务可用crontab查看、编辑和加载；用户管理包括增删改用户、口令设置及配置文件维护；硬盘维护涉及空间查看、挂载卸载与格式化等操作。</p>
+    
+
+    
+    <ul class="tag-list">
+      
+        <li><a class="chip" href="/tags/uninx%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4/">#uninx常用命令</a></li>
+      
+    </ul>
+    
+  </header>
+
+  <div class="container post-layout">
+    <div class="post-main">
+      <div class="prose" id="post-content"><pre>本文首发在csdn博客现转移到此处 原文地址：http://blog.csdn.net/iqijun/article/details/14449987</pre>
+<pre>一、Unix定时器
+        Unix定时器由cron进程实现，其是一个daemon进程。cron会按照crontabs文件指定的时间执行命令。
+        crontabs命令：
+        crontab        删除crontabs原有内容，并通过键盘输入新内容
+        crontab myfile 将myfile的内容取代crontabs原有内容
+        crontab -r      删除现有的crontabs文件
+        crontab -l      显示现有的crontabs文件内容
+        使用举例：
+                1.crontab -l &gt; tmp
+                2.对tmp编辑添加一行
+                   0  3  1 * *  /user/bin/stat
+                3.运行crontab tmp
+二、Unix用户管理
+        只有root用户和授权用户才能对用户和用户组进行增加，修改，删除操作
+        常用命令：
+                useradd        增加用户
+                userdel        删除用户
+                usermod        修改用户
+                userls         显示用户和系统登录信息
+                passwd         修改用户口令
+                groupadd       增加用户组
+                groupdel       删除用户组
+                groupmod       修改用户组
+                groupls        显示用户组信息
+        命令格式：
+             1. useradd [-c comment] [-d directory] [-g group] [-m] [-s shell] username
+                -c comment 表示注释
+                -d directory 表示家目录
+                -g group     表示属于哪个组
+                -m        表示如果没有家目录则自动创建
+                -s shell  表示使用shell类型
+                username  用户名
+                示例：
+                useradd -c "new user" -m -d /test/cruise -g newgroup -s  /bin/ksh cruise
+            2. userdel username
+                有的Unix系统不允许彻底删除用户，userdel只是收回用户的使用权。
+            3.gruopadd mygroup
+            4.groupdel mygroup
+     增加和删除用户的另一种方法：
+        1.增加用户：
+             1)在etc/passwd文件中新增一行数据，表示该用户的信息
+             2）为该用户选择用户组，将该用户标识符加载/etc/group文件内适当位置
+             3）为该用户创建一个家目录，将家目录的属性改为该用户所有，组别也改为该用户的组别
+             4）为该用户设置密码
+           /etc/passwd文件：是一个文本文件，用来存放用户信息，每一行表示一个用户。
+          每行的内容格式：user_name:password:uid:gid:comment:home:shell
+                其中uid是用户的识别号，是一个数值，每个用户的识别号不同
+                    comment  注释，可以是任意字符，一般用来说明用户的身份特征
+                    shell:该用户缺省的shell，一般取值为/bin/sh,/bin/ksh, /bin/csh
+           /etc/group文件：是一个文本文件，用来存放用户的组信息，
+             每行内容格式： group_name:password:gid:members_list
+                password  用户组密码，一般为空
+              特别注意：一个用户可以属于多个用户组
+                /etc/group内容示例：
+                 group::50:tom,cruise,jerry,amily
+            2.创建家目录
+               # mkdir /user/cruise  在/usr目录下创建和用户名同名的目录
+               # chown cruise  /user/cruise
+               #chgrp mygroup /user/cruise
+               #chmod 755 /user/cruise
+            3.设置密码
+                passwd cruise *****
+      2.删除用户的步骤：
+            a.在/etc/passwd中删除用户的行
+            b.在/etc/group中删除用户的组信息
+            c.删除家目录
+
+三、硬盘维护
+1.硬盘维护命令：#du #df #df -k
+2.mount命令和unmount命令
+   mount的过程：
+        1.创建目录
+        2.对目录权限进行修改
+        3.执行mount命令，将设备挂接到该目录
+ 示例：1.mkdir /hd_dir
+       2.chmod 777 /hd_dir
+       3.mount /cruise/tom /hd_dir其中：cruise/tom是分区设备
+硬盘信息命令：root用户下键入： #prtvtoc    
+硬盘格式化命令 #format
+unmount命令：unmount 设备文件 或者 unmount 挂接目录</pre></div>
+
+      <footer class="post-footer">
+        
+        <p class="post-actions">
+          <a class="btn-ghost" href="/2016/03/02/unix%E6%B7%B1%E5%85%A5%E7%AF%87%5B%E5%8D%9A%E5%AE%A2%E6%90%AC%E5%AE%B6%5D-1/index.md" download="unix深入篇[博客搬家].md">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>
+            下载 Markdown
+          </a>
+        </p>
+        
+
+        
+        
+
+        
+        <nav class="post-nav" aria-label="上下篇">
+          
+            <a class="post-nav-item prev" href="/2016/03/12/%E4%BD%A0%E5%A5%BD%EF%BC%8C2015%EF%BC%81%EF%BC%81%EF%BC%81%5B%E5%8D%9A%E5%AE%A2%E6%90%AC%E5%AE%B6%5D-1/" rel="prev">
+              <span class="label">← 上一篇</span><span class="name">你好，2015！！！[博客搬家]</span>
+            </a>
+          
+          
+            <a class="post-nav-item next" href="/2016/03/01/unix%E5%9F%BA%E7%A1%80%E7%AF%87%5B%E5%8D%9A%E5%AE%A2%E6%90%AC%E5%AE%B6%5D-1/" rel="next">
+              <span class="label">下一篇 →</span><span class="name">unix基础篇[博客搬家]</span>
+            </a>
+          
+        </nav>
+        
+
+        
+<section class="comments" id="comments" aria-label="评论">
+  <h2 class="comments-title">评论</h2>
+  <div id="utterances-host" class="utterances-host">
+    <noscript>启用 JavaScript 后才能查看评论。</noscript>
+  </div>
+</section>
+
+
+      </footer>
+    </div>
+
+    
+  </div>
+</article>
+
+  </main>
+  <footer class="site-footer">
+  <div class="container footer-inner">
+    <p>
+      © 2016 – 2026
+      骐骏
+      
+    </p>
+    <p class="footer-links">
+      <a href="/atom.xml">RSS</a>
+      <a href="/sitemap.xml">站点地图</a>
+      <a href="/llms.txt">llms.txt</a>
+      <span class="dot">·</span>
+      <span>Powered by <a href="https://hexo.io" target="_blank" rel="noopener">Hexo</a></span>
+    </p>
+    
+    <p class="footer-stats">
+      <span id="busuanzi_container_site_pv" style="display:none">总访问 <span id="busuanzi_value_site_pv"></span> 次</span>
+      <span id="busuanzi_container_site_uv" style="display:none">访客 <span id="busuanzi_value_site_uv"></span> 人</span>
+    </p>
+    
+  </div>
+</footer>
+
+<button class="to-top" id="to-top" type="button" aria-label="回到顶部" hidden>
+  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 14 6-6 6 6"/></svg>
+</button>
+
+<div class="search" id="search" role="dialog" aria-modal="true" aria-label="站内搜索" hidden>
+  <div class="search-backdrop" data-close></div>
+  <div class="search-panel">
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="search-input" type="search" placeholder="搜索文章标题和正文…" autocomplete="off" spellcheck="false" aria-label="搜索关键词">
+      <kbd>Esc</kbd>
+    </div>
+    <div class="search-status" id="search-status" aria-live="polite"></div>
+    <ul class="search-results" id="search-results"></ul>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox" hidden><img alt=""></div>
+
+
+<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+
+
+  <script src="/js/main.js?v=my9sgmj9" defer></script>
+</body>
+</html>

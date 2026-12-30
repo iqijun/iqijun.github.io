@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OpenClaw ACP 的核心问题与实现机制 | 骐骏的博客</title>
+<meta name="description" content="梳理 OpenClaw ACP 的工具碎片化、上下文缺失和多代理协作问题，说明基于 JSON-RPC 的桥接架构、会话管理与事件推送，以及通过 acpx 集成外部编码工具的实现机制。">
+<meta name="author" content="骐骏">
+
+<meta name="google-site-verification" content="l9PeDT2yGZvmri323P6l3gfVlPlCEqwLaGb5OdyE2WI">
+
+
+<meta name="msvalidate.01" content="34E0689AD344D914C2452BF6DF21D2C3">
+
+
+<meta name="baidu-site-verification" content="codeva-5ZxEYrkE4x">
+
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0a09" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://blog.full-stacker.com/2026/04/04/OpenClaw-ACP-%E6%A0%B8%E5%BF%83%E9%97%AE%E9%A2%98%E4%B8%8E%E5%AE%9E%E7%8E%B0%E6%9C%BA%E5%88%B6/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="骐骏的博客">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="OpenClaw ACP 的核心问题与实现机制">
+<meta property="og:description" content="梳理 OpenClaw ACP 的工具碎片化、上下文缺失和多代理协作问题，说明基于 JSON-RPC 的桥接架构、会话管理与事件推送，以及通过 acpx 集成外部编码工具的实现机制。">
+<meta property="og:url" content="https://blog.full-stacker.com/2026/04/04/OpenClaw-ACP-%E6%A0%B8%E5%BF%83%E9%97%AE%E9%A2%98%E4%B8%8E%E5%AE%9E%E7%8E%B0%E6%9C%BA%E5%88%B6/">
+<meta property="og:image" content="https://blog.full-stacker.com/images/avatar.jpg">
+
+<meta property="article:published_time" content="2026-04-04T15:05:00.000Z">
+<meta property="article:modified_time" content="2026-04-04T15:05:00.000Z">
+<meta property="article:author" content="骐骏">
+
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="OpenClaw ACP 的核心问题与实现机制">
+<meta name="twitter:description" content="梳理 OpenClaw ACP 的工具碎片化、上下文缺失和多代理协作问题，说明基于 JSON-RPC 的桥接架构、会话管理与事件推送，以及通过 acpx 集成外部编码工具的实现机制。">
+<meta name="twitter:image" content="https://blog.full-stacker.com/images/avatar.jpg">
+
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"OpenClaw ACP 的核心问题与实现机制","description":"梳理 OpenClaw ACP 的工具碎片化、上下文缺失和多代理协作问题，说明基于 JSON-RPC 的桥接架构、会话管理与事件推送，以及通过 acpx 集成外部编码工具的实现机制。","datePublished":"2026-04-04T15:05:00.000Z","dateModified":"2026-04-04T15:05:00.000Z","author":{"@type":"Person","name":"骐骏","url":"https://blog.full-stacker.com"},"publisher":{"@type":"Person","name":"骐骏","url":"https://blog.full-stacker.com"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://blog.full-stacker.com/2026/04/04/OpenClaw-ACP-%E6%A0%B8%E5%BF%83%E9%97%AE%E9%A2%98%E4%B8%8E%E5%AE%9E%E7%8E%B0%E6%9C%BA%E5%88%B6/"},"url":"https://blog.full-stacker.com/2026/04/04/OpenClaw-ACP-%E6%A0%B8%E5%BF%83%E9%97%AE%E9%A2%98%E4%B8%8E%E5%AE%9E%E7%8E%B0%E6%9C%BA%E5%88%B6/","image":"https://blog.full-stacker.com/images/avatar.jpg","inLanguage":"zh-CN","keywords":"AI编程, OpenClaw, ACP"}</script>
+
+
+<link rel="icon" href="/favicon.ico">
+<link rel="alternate" type="application/atom+xml" title="骐骏的博客" href="/atom.xml">
+<link rel="alternate" type="text/markdown" title="llms.txt" href="/llms.txt">
+
+
+<script>(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.dataset.theme=t}catch(e){}})()</script>
+
+
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-webfont@1.7.0/style.css" media="print" onload="this.media='all'">
+
+<link rel="stylesheet" href="/css/main.css?v=my9sgmiu">
+
+
+<style>:root{--font-heading:"LXGW WenKai Screen",var(--font-heading-fallback)}</style>
+
+<script>window.__QJ={"root":"/","search":"/search.xml","utterances":{"repo":"iqijun/iqijun.github.io","issueTerm":"pathname"}}</script>
+
+<script>
+(function () {
+  if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') return;
+  
+  var googleId = "GTM-WWGNZB77";
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+  window.gtag('js', new Date());
+  var ga = document.createElement('script');
+  ga.async = true;
+  
+  ga.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(googleId);
+  
+  document.head.appendChild(ga);
+  
+  
+  var baiduId = "512e75c4fc0966bc5bcd6fe659edc316";
+  window._hmt = window._hmt || [];
+  var hm = document.createElement('script');
+  hm.async = true;
+  hm.src = 'https://hm.baidu.com/hm.js?' + encodeURIComponent(baiduId);
+  document.head.appendChild(hm);
+  
+})();
+</script>
+
+
+<meta name="generator" content="Hexo 8.1.1"></head>
+<body class="is-post">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header" id="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="骐骏的博客">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">骐骏的博客</span>
+    </a>
+
+    <nav class="nav" id="nav" aria-label="主导航">
+      
+        <a class="nav-link" href="/">首页</a>
+      
+        <a class="nav-link" href="/archives/">归档</a>
+      
+        <a class="nav-link" href="/categories/">分类</a>
+      
+        <a class="nav-link" href="/tags/">标签</a>
+      
+        <a class="nav-link" href="/about/">关于</a>
+      
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn" id="search-open" type="button" aria-label="搜索（按 / 键）" title="搜索（/）">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </button>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="切换深色模式" title="切换深色模式">
+        <svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="菜单" aria-expanded="false" aria-controls="nav">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+</header>
+
+  <main id="main" class="site-main">
+    
+<article class="post">
+  <header class="container post-header">
+    
+    <h1 class="post-title">OpenClaw ACP 的核心问题与实现机制</h1>
+
+    <div class="post-meta">
+      <time datetime="2026-04-04T15:05:00.000Z">2026-04-04</time>
+      
+      <span class="dot">·</span><span>671 字</span>
+      <span class="dot">·</span><span>2 分钟阅读</span>
+      
+        <span class="dot">·</span><span id="busuanzi_container_page_pv" style="display:none">阅读 <span id="busuanzi_value_page_pv"></span></span>
+      
+    </div>
+
+    
+      <p class="post-lede">梳理 OpenClaw ACP 的工具碎片化、上下文缺失和多代理协作问题，说明基于 JSON-RPC 的桥接架构、会话管理与事件推送，以及通过 acpx 集成外部编码工具的实现机制。</p>
+    
+
+    
+    <ul class="tag-list">
+      
+        <li><a class="chip" href="/tags/AI%E7%BC%96%E7%A8%8B/">#AI编程</a></li>
+      
+        <li><a class="chip" href="/tags/OpenClaw/">#OpenClaw</a></li>
+      
+        <li><a class="chip" href="/tags/ACP/">#ACP</a></li>
+      
+    </ul>
+    
+  </header>
+
+  <div class="container post-layout has-toc">
+    <div class="post-main">
+      <div class="prose" id="post-content"><h2 id="核心问题"><a href="#核心问题" class="headerlink" title="核心问题"></a>核心问题</h2><ol>
+<li><p><strong>工具碎片化与集成成本高昂</strong>  </p>
+<ul>
+<li>每个代码编辑器或 IDE 需要为不同 AI 代理编写定制集成代码  </li>
+<li>导致高集成成本、有限兼容性和厂商锁定</li>
+</ul>
+</li>
+<li><p><strong>上下文缺失与工作流中断</strong>  </p>
+<ul>
+<li>AI 编程助手在会话间无法维持上下文  </li>
+<li>开发者需要重复提供背景信息</li>
+</ul>
+</li>
+<li><p><strong>平台能力受限</strong>  </p>
+<ul>
+<li>OpenClaw 原生子代理受沙盒安全和工具集限制  </li>
+<li>专业编码工具（如 Claude Code）孤立运行</li>
+</ul>
+</li>
+<li><p><strong>专业 AI 代理难以协作</strong>  </p>
+<ul>
+<li>难以集成到团队协作平台（如 Slack&#x2F;Discord）  </li>
+<li>无法利用 OpenClaw 的路由和记忆管理能力</li>
+</ul>
+</li>
+<li><p><strong>通用协议对 AI 支持不足</strong>  </p>
+<ul>
+<li>REST&#x2F;gRPC 难以支持服务端主动推送、流式输出  </li>
+<li>缺乏内置幂等性和会话上下文支持</li>
+</ul>
+</li>
+<li><p><strong>多代理调试困难</strong>  </p>
+<ul>
+<li>复杂工作流中难以追踪问题根源</li>
+</ul>
+</li>
+</ol>
+<h2 id="核心机制"><a href="#核心机制" class="headerlink" title="核心机制"></a>核心机制</h2><ol>
+<li><p><strong>标准化通信协议</strong>  </p>
+<ul>
+<li>基于 JSON-RPC 2.0 的双向事件协议</li>
+</ul>
+</li>
+<li><p><strong>桥接架构</strong>  </p>
+<ul>
+<li><code>openclaw acp</code> 命令行工具作为 IDE 与 Gateway 的桥梁</li>
+</ul>
+</li>
+<li><p><strong>会话管理</strong>  </p>
+<ul>
+<li>映射 ACP 会话到 Gateway 会话键  </li>
+<li>支持会话标签和隔离机制</li>
+</ul>
+</li>
+<li><p><strong>服务端事件推送</strong>  </p>
+<ul>
+<li>主动推送 <code>assistant.text.delta</code> 等事件</li>
+</ul>
+</li>
+<li><p><strong>多渠道一致性</strong>  </p>
+<ul>
+<li>标准化消息格式保证 Web&#x2F;WhatsApp&#x2F;CLI 体验一致</li>
+</ul>
+</li>
+<li><p><strong>外部代理集成</strong>  </p>
+<ul>
+<li>通过 <code>acpx</code> 运行外部编码工具（如 Claude Code）</li>
+</ul>
+</li>
+<li><p><strong>溯源跟踪 ID</strong>  </p>
+<ul>
+<li>元数据跟踪命令来源和路径</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2 id="实现机制"><a href="#实现机制" class="headerlink" title="实现机制"></a>实现机制</h2><ul>
+<li><strong>命令行工具</strong>：<code>openclaw acp</code> 通过 stdio 与 IDE 通信</li>
+<li><strong>WebSocket 通信</strong>：转发提示到 Gateway</li>
+<li><strong>会话存储</strong>：管理创建&#x2F;加载&#x2F;淘汰机制</li>
+<li><strong>策略守卫</strong>：<code>policy.ts</code> 控制功能启用和访问权限</li>
+<li><strong>SDK 集成</strong>：使用官方 <code>@agentclientprotocol/sdk</code></li>
+</ul>
+</div>
+
+      <footer class="post-footer">
+        
+        <p class="post-actions">
+          <a class="btn-ghost" href="/2026/04/04/OpenClaw-ACP-%E6%A0%B8%E5%BF%83%E9%97%AE%E9%A2%98%E4%B8%8E%E5%AE%9E%E7%8E%B0%E6%9C%BA%E5%88%B6/index.md" download="OpenClaw ACP 的核心问题与实现机制.md">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>
+            下载 Markdown
+          </a>
+        </p>
+        
+
+        
+        
+        <nav class="related-posts" aria-label="相关文章">
+          <h2 class="related-title">相关文章</h2>
+          <ul>
+            
+              <li><a href="/2026/12/24/Claude%20Code%E5%88%9B%E5%A7%8B%E4%BA%BA%E5%85%AC%E5%BC%8012%E6%9D%A1%E6%9C%80%E6%96%B0%E7%94%A8%E6%B3%95%EF%BC%8C%E4%B8%BA%E4%BB%80%E4%B9%88%E4%BB%96%E8%AF%B4%E5%85%88%E6%8A%8A%E6%97%A7%E8%A7%84%E5%88%99%E5%88%A0%E6%8E%89/">Claude Code创始人公开12条最新用法，为什么他说先把旧规则删掉</a></li>
+            
+          </ul>
+        </nav>
+        
+
+        
+        <nav class="post-nav" aria-label="上下篇">
+          
+            <a class="post-nav-item prev" href="/2026/12/17/%E8%B0%B7%E6%AD%8C%E5%90%8C%E6%84%8F%E8%AE%A9%E5%AD%A6%E6%A0%A1%E5%92%8C%E5%AE%B6%E9%95%BF%E5%85%B3%E6%8E%89%E5%AD%A9%E5%AD%90%E6%90%9C%E7%B4%A2%E9%87%8C%E7%9A%84AI%E5%8A%9F%E8%83%BD%EF%BC%8C%E5%B9%B6%E6%94%AF%E4%BB%9810%E4%BA%BF%E7%BE%8E%E5%85%83%E5%92%8C%E8%A7%A3%E9%87%91/" rel="prev">
+              <span class="label">← 上一篇</span><span class="name">谷歌同意让学校和家长关掉孩子搜索里的AI功能，并支付10亿美元和解金</span>
+            </a>
+          
+          
+            <a class="post-nav-item next" href="/2026/03/12/%E4%BB%8E%E9%9B%B6%E5%88%B0%E4%B8%80%EF%BC%9AHexo%20%E5%8D%9A%E5%AE%A2%E5%8D%87%E7%BA%A7%E4%B8%8E%20Next%20%E4%B8%BB%E9%A2%98%E9%85%8D%E7%BD%AE%E5%AE%8C%E6%95%B4%E6%8C%87%E5%8D%97-1/" rel="next">
+              <span class="label">下一篇 →</span><span class="name">从零到一：Hexo 博客升级与 Next 主题配置完整指南</span>
+            </a>
+          
+        </nav>
+        
+
+        
+<section class="comments" id="comments" aria-label="评论">
+  <h2 class="comments-title">评论</h2>
+  <div id="utterances-host" class="utterances-host">
+    <noscript>启用 JavaScript 后才能查看评论。</noscript>
+  </div>
+</section>
+
+
+      </footer>
+    </div>
+
+    
+    <aside class="toc-aside" aria-label="文章目录">
+      <div class="toc-box">
+        <p class="toc-title">目录</p>
+        <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%A0%B8%E5%BF%83%E9%97%AE%E9%A2%98"><span class="toc-text">核心问题</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%A0%B8%E5%BF%83%E6%9C%BA%E5%88%B6"><span class="toc-text">核心机制</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%AE%9E%E7%8E%B0%E6%9C%BA%E5%88%B6"><span class="toc-text">实现机制</span></a></li></ol>
+      </div>
+    </aside>
+    
+  </div>
+</article>
+
+  </main>
+  <footer class="site-footer">
+  <div class="container footer-inner">
+    <p>
+      © 2016 – 2026
+      骐骏
+      
+    </p>
+    <p class="footer-links">
+      <a href="/atom.xml">RSS</a>
+      <a href="/sitemap.xml">站点地图</a>
+      <a href="/llms.txt">llms.txt</a>
+      <span class="dot">·</span>
+      <span>Powered by <a href="https://hexo.io" target="_blank" rel="noopener">Hexo</a></span>
+    </p>
+    
+    <p class="footer-stats">
+      <span id="busuanzi_container_site_pv" style="display:none">总访问 <span id="busuanzi_value_site_pv"></span> 次</span>
+      <span id="busuanzi_container_site_uv" style="display:none">访客 <span id="busuanzi_value_site_uv"></span> 人</span>
+    </p>
+    
+  </div>
+</footer>
+
+<button class="to-top" id="to-top" type="button" aria-label="回到顶部" hidden>
+  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 14 6-6 6 6"/></svg>
+</button>
+
+<div class="search" id="search" role="dialog" aria-modal="true" aria-label="站内搜索" hidden>
+  <div class="search-backdrop" data-close></div>
+  <div class="search-panel">
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="search-input" type="search" placeholder="搜索文章标题和正文…" autocomplete="off" spellcheck="false" aria-label="搜索关键词">
+      <kbd>Esc</kbd>
+    </div>
+    <div class="search-status" id="search-status" aria-live="polite"></div>
+    <ul class="search-results" id="search-results"></ul>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox" hidden><img alt=""></div>
+
+
+<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+
+
+  <script src="/js/main.js?v=my9sgmiu" defer></script>
+</body>
+</html>

@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hexo 博客访问统计教程：如何申请 GA4 和百度统计 ID 并接入博客 | 骐骏的博客</title>
+<meta name="description" content="手把手教你申请 Google Analytics 4 的 G- 衡量 ID 和百度统计的 32 位站点 ID，把它们填进 Hexo 博客配置，并在上线后检查统计数据是否生效。">
+<meta name="author" content="骐骏">
+
+<meta name="google-site-verification" content="l9PeDT2yGZvmri323P6l3gfVlPlCEqwLaGb5OdyE2WI">
+
+
+<meta name="msvalidate.01" content="34E0689AD344D914C2452BF6DF21D2C3">
+
+
+<meta name="baidu-site-verification" content="codeva-5ZxEYrkE4x">
+
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0a09" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://blog.full-stacker.com/2026/12/30/hexo-ga4-baidu-analytics-guide/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="骐骏的博客">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="Hexo 博客访问统计教程：如何申请 GA4 和百度统计 ID 并接入博客">
+<meta property="og:description" content="手把手教你申请 Google Analytics 4 的 G- 衡量 ID 和百度统计的 32 位站点 ID，把它们填进 Hexo 博客配置，并在上线后检查统计数据是否生效。">
+<meta property="og:url" content="https://blog.full-stacker.com/2026/12/30/hexo-ga4-baidu-analytics-guide/">
+<meta property="og:image" content="https://blog.full-stacker.com/images/avatar.jpg">
+
+<meta property="article:published_time" content="2026-12-30T10:10:00.000Z">
+<meta property="article:modified_time" content="2026-12-30T10:10:00.000Z">
+<meta property="article:author" content="骐骏">
+
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Hexo 博客访问统计教程：如何申请 GA4 和百度统计 ID 并接入博客">
+<meta name="twitter:description" content="手把手教你申请 Google Analytics 4 的 G- 衡量 ID 和百度统计的 32 位站点 ID，把它们填进 Hexo 博客配置，并在上线后检查统计数据是否生效。">
+<meta name="twitter:image" content="https://blog.full-stacker.com/images/avatar.jpg">
+
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Hexo 博客访问统计教程：如何申请 GA4 和百度统计 ID 并接入博客","description":"手把手教你申请 Google Analytics 4 的 G- 衡量 ID 和百度统计的 32 位站点 ID，把它们填进 Hexo 博客配置，并在上线后检查统计数据是否生效。","datePublished":"2026-12-30T10:10:00.000Z","dateModified":"2026-12-30T10:10:00.000Z","author":{"@type":"Person","name":"骐骏","url":"https://blog.full-stacker.com"},"publisher":{"@type":"Person","name":"骐骏","url":"https://blog.full-stacker.com"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://blog.full-stacker.com/2026/12/30/hexo-ga4-baidu-analytics-guide/"},"url":"https://blog.full-stacker.com/2026/12/30/hexo-ga4-baidu-analytics-guide/","image":"https://blog.full-stacker.com/images/avatar.jpg","inLanguage":"zh-CN","keywords":"Hexo, Google Analytics, GA4, 百度统计, 博客"}</script>
+
+
+<link rel="icon" href="/favicon.ico">
+<link rel="alternate" type="application/atom+xml" title="骐骏的博客" href="/atom.xml">
+<link rel="alternate" type="text/markdown" title="llms.txt" href="/llms.txt">
+
+
+<script>(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.dataset.theme=t}catch(e){}})()</script>
+
+
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-webfont@1.7.0/style.css" media="print" onload="this.media='all'">
+
+<link rel="stylesheet" href="/css/main.css?v=my9sgmis">
+
+
+<style>:root{--font-heading:"LXGW WenKai Screen",var(--font-heading-fallback)}</style>
+
+<script>window.__QJ={"root":"/","search":"/search.xml","utterances":{"repo":"iqijun/iqijun.github.io","issueTerm":"pathname"}}</script>
+
+<script>
+(function () {
+  if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') return;
+  
+  var googleId = "GTM-WWGNZB77";
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+  window.gtag('js', new Date());
+  var ga = document.createElement('script');
+  ga.async = true;
+  
+  ga.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(googleId);
+  
+  document.head.appendChild(ga);
+  
+  
+  var baiduId = "512e75c4fc0966bc5bcd6fe659edc316";
+  window._hmt = window._hmt || [];
+  var hm = document.createElement('script');
+  hm.async = true;
+  hm.src = 'https://hm.baidu.com/hm.js?' + encodeURIComponent(baiduId);
+  document.head.appendChild(hm);
+  
+})();
+</script>
+
+
+<meta name="generator" content="Hexo 8.1.1"></head>
+<body class="is-post">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header" id="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="骐骏的博客">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">骐骏的博客</span>
+    </a>
+
+    <nav class="nav" id="nav" aria-label="主导航">
+      
+        <a class="nav-link" href="/">首页</a>
+      
+        <a class="nav-link" href="/archives/">归档</a>
+      
+        <a class="nav-link" href="/categories/">分类</a>
+      
+        <a class="nav-link" href="/tags/">标签</a>
+      
+        <a class="nav-link" href="/about/">关于</a>
+      
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn" id="search-open" type="button" aria-label="搜索（按 / 键）" title="搜索（/）">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </button>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="切换深色模式" title="切换深色模式">
+        <svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="菜单" aria-expanded="false" aria-controls="nav">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+</header>
+
+  <main id="main" class="site-main">
+    
+<article class="post">
+  <header class="container post-header">
+    
+    <div class="post-crumb">
+      <a href="/">首页</a><span class="sep">/</span><a href="/categories/%E6%8A%80%E6%9C%AF/">技术</a>
+    </div>
+    
+    <h1 class="post-title">Hexo 博客访问统计教程：如何申请 GA4 和百度统计 ID 并接入博客</h1>
+
+    <div class="post-meta">
+      <time datetime="2026-12-30T10:10:00.000Z">2026-12-30</time>
+      
+      <span class="dot">·</span><span>9137 字</span>
+      <span class="dot">·</span><span>23 分钟阅读</span>
+      
+        <span class="dot">·</span><span id="busuanzi_container_page_pv" style="display:none">阅读 <span id="busuanzi_value_page_pv"></span></span>
+      
+    </div>
+
+    
+      <p class="post-lede">手把手教你申请 Google Analytics 4 的 G- 衡量 ID 和百度统计的 32 位站点 ID，把它们填进 Hexo 博客配置，并在上线后检查统计数据是否生效。</p>
+    
+
+    
+    <ul class="tag-list">
+      
+        <li><a class="chip" href="/tags/Hexo/">#Hexo</a></li>
+      
+        <li><a class="chip" href="/tags/Google-Analytics/">#Google Analytics</a></li>
+      
+        <li><a class="chip" href="/tags/GA4/">#GA4</a></li>
+      
+        <li><a class="chip" href="/tags/%E7%99%BE%E5%BA%A6%E7%BB%9F%E8%AE%A1/">#百度统计</a></li>
+      
+        <li><a class="chip" href="/tags/%E5%8D%9A%E5%AE%A2/">#博客</a></li>
+      
+    </ul>
+    
+  </header>
+
+  <div class="container post-layout has-toc">
+    <div class="post-main">
+      <div class="prose" id="post-content"><p>这篇教程教你申请 Google Analytics 4（简称 GA4）和百度统计的 ID，再把两个 ID 填进 Hexo 博客，最后检查访问数据有没有记录下来。我自己的博客之前只用了不蒜子，页脚能看到访问量和访客数。数字涨了会高兴一下，但这些读者是从搜索引擎来的，还是从微信、X 点进来的，不蒜子就答不上来了。</p>
+<p>整个过程不复杂：分别去两个网站创建自己的博客站点，各拿到一串 ID，然后填进配置文件。建议先打开一个记事本，拿到 ID 就贴进去。下面以本博客 <code>https://blog.full-stacker.com</code> 为例，你操作时换成自己的博客地址。</p>
+<span id="more"></span>
+
+<h2 id="为什么要同时用-GA4-和百度统计"><a href="#为什么要同时用-GA4-和百度统计" class="headerlink" title="为什么要同时用 GA4 和百度统计"></a>为什么要同时用 GA4 和百度统计</h2><p>不蒜子胜在简单，装上就能在页面显示访问总数。但它没有后台报表，看不到访客从哪里来、先看了哪篇文章，也看不出某篇文章最近几天的阅读变化。</p>
+<p>GA4 和百度统计可以互相补充：</p>
+<ul>
+<li><strong>GA4 适合分析海外访客和 Google 搜索带来的流量。</strong> 从 Google、X 等海外网站进来的读者，用 GA4 查看比较方便。它还能关联 Google Search Console，看看读者在 Google 搜了什么词才找到你的文章。缺点是，国内没有使用代理的访客，很多时候连不上 Google 的统计服务。</li>
+<li><strong>百度统计在国内一般可以直接访问。</strong> 读者从微信、公众号，或者用国内浏览器打开博客，这些访问可以由百度统计补上。</li>
+</ul>
+<p>两个一起装，平时分别看各自的报表就行。不蒜子也可以留着，继续在页脚显示总数。GA4 和百度统计的计算方式不同，能记录到的访客也不完全相同，所以两边数字对不上很正常，不用把它们加在一起算。</p>
+<h2 id="第一部分：申请-Google-Analytics-4-的衡量-ID"><a href="#第一部分：申请-Google-Analytics-4-的衡量-ID" class="headerlink" title="第一部分：申请 Google Analytics 4 的衡量 ID"></a>第一部分：申请 Google Analytics 4 的衡量 ID</h2><p>GA4 里要找的是「衡量 ID」，格式像 <code>G-XXXXXXXXXX</code>。后台会出现「账号」「媒体资源」「数据流」几个词。对个人博客来说，账号是管理网站统计的地方，一个博客建一个媒体资源，数据流负责把这个博客的访问数据传进去。</p>
+<p>在国内申请 GA4，需要先确保浏览器能打开 Google。</p>
+<h3 id="第-1-步：登录并创建账号"><a href="#第-1-步：登录并创建账号" class="headerlink" title="第 1 步：登录并创建账号"></a>第 1 步：登录并创建账号</h3><ol>
+<li>打开 <a href="https://analytics.google.com/">Google Analytics</a>，登录 Google 账号，建议用一个会长期使用的账号。</li>
+<li>第一次使用，点击「开始衡量」。如果之前用过 Google Analytics，进入「管理」，点击「创建」，再选择「账号」。已经有账号、只想给新博客加统计的话，可以在「创建」里直接选「媒体资源」，跳到第 2 步。</li>
+<li>填写账号名称，比如「我的个人网站」。这个名字只在后台显示，读者看不到。</li>
+<li>数据共享设置决定你愿意向 Google 分享哪些信息。不想分享可以取消勾选，也可以保留默认设置。然后点击「下一步」。</li>
+</ol>
+<h3 id="第-2-步：创建媒体资源，时区选北京时间"><a href="#第-2-步：创建媒体资源，时区选北京时间" class="headerlink" title="第 2 步：创建媒体资源，时区选北京时间"></a>第 2 步：创建媒体资源，时区选北京时间</h3><ol>
+<li>填写媒体资源名称，比如「我的 Hexo 博客」。以后如果有第二个网站，再单独建一个媒体资源，两边的数据就不会混在一起。</li>
+<li>报告时区选择 <strong>中国（GMT+8）</strong>，也就是北京时间。每天的报表按这个时区统计。如果选成美国时区，你在北京时间早上看到的访问，可能会被算进前一天。币种对不卖东西的博客影响不大，可以选人民币。</li>
+<li>点击「下一步」，选择行业类别和业务规模。个人博客选一个接近自己内容的行业即可，比如写技术文章就选和计算机、互联网相关的；业务规模选最小的一档就好。选完点击「下一步」。</li>
+<li>选择你打算如何使用 Google Analytics。个人博客主要想知道有多少人读文章、读者从哪里来。浏览一下页面上各个选项的说明，选最接近这个需求的即可。Google 会根据这些选择生成默认报告。</li>
+<li>点击「创建」。新账号还需要接受 Google Analytics 的服务条款，阅读后按提示同意。</li>
+</ol>
+<h3 id="第-3-步：添加网站数据流，复制衡量-ID"><a href="#第-3-步：添加网站数据流，复制衡量-ID" class="headerlink" title="第 3 步：添加网站数据流，复制衡量 ID"></a>第 3 步：添加网站数据流，复制衡量 ID</h3><ol>
+<li>创建媒体资源后，继续添加数据流。如果中途关掉了页面，进入「管理」，在「数据收集和修改」下点击「数据流」，再点击「添加数据流」。</li>
+<li>平台选择「网站」。博客不是手机 App，不用选 iOS 应用或 Android 应用。</li>
+<li>填写网站网址。本博客填 <code>blog.full-stacker.com</code>。输入框前面如果可以选择协议，选 <code>https://</code>，后面只填域名；不要写到某一篇文章的具体地址。</li>
+<li>填写数据流名称，比如「我的 Hexo 博客网站」。「增强型衡量」保持开启，Google 也建议启用它，之后仍可以单独关掉不需要的项目。</li>
+<li>点击「创建数据流」。</li>
+<li>在「数据流详情」里找到 <strong>衡量 ID</strong>，它以 <code>G-</code> 开头。连同 <code>G-</code> 一起复制到记事本。后面填写博客配置时，用的就是这个 ID。</li>
+</ol>
+<h3 id="以后忘了，去哪里找回-GA4-的-ID"><a href="#以后忘了，去哪里找回-GA4-的-ID" class="headerlink" title="以后忘了，去哪里找回 GA4 的 ID"></a>以后忘了，去哪里找回 GA4 的 ID</h3><p>不用重新申请，随时可以回来查看：</p>
+<p><strong>登录 <a href="https://analytics.google.com/">Google Analytics</a> → 选中自己的博客 → 管理 → 数据收集和修改 → 数据流 → 点击对应的网站数据流 → 数据流详情 → 衡量 ID</strong></p>
+<p>Google 的另一篇帮助文档把入口写成「管理 → 媒体资源设置 → 数据流」。如果你的后台是这种显示，在「媒体资源设置」下找「数据流」即可。完整步骤见 <a href="https://support.google.com/analytics/answer/9304153?hl=zh-Hans">Google 官方设置说明</a>。</p>
+<h2 id="第二部分：申请百度统计的-32-位-ID"><a href="#第二部分：申请百度统计的-32-位-ID" class="headerlink" title="第二部分：申请百度统计的 32 位 ID"></a>第二部分：申请百度统计的 32 位 ID</h2><p>百度统计会给每个网站生成一段统计代码。填进本博客配置时，只需要这段代码里的 32 个字符。</p>
+<h3 id="第-1-步：登录百度统计"><a href="#第-1-步：登录百度统计" class="headerlink" title="第 1 步：登录百度统计"></a>第 1 步：登录百度统计</h3><p>打开 <a href="https://tongji.baidu.com/">百度统计官网</a>，点击页面上的「登录」或「进入产品」。已经有百度账号的话，可以用百度账号登录。</p>
+<p>如果页面让你选择账号类型，个人博客选 <strong>站长版</strong> 就可以，它是免费的。客户版主要面向投放百度推广广告的用户。</p>
+<h3 id="第-2-步：新增网站"><a href="#第-2-步：新增网站" class="headerlink" title="第 2 步：新增网站"></a>第 2 步：新增网站</h3><ol>
+<li>登录后进入 <strong>使用设置 → 账户设置 → 网站列表</strong>。百度统计的不同版本入口略有不同，也可能是 <strong>管理 → 网站列表</strong>，或者 <strong>使用设置 → 网站列表</strong>。</li>
+<li>点击页面右上方的「新增网站」。</li>
+<li>按下面的方式填写：</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>要填的内容</th>
+<th>怎么填</th>
+<th>本博客的例子</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>网站域名</td>
+<td>只填读者实际访问的域名，不带 <code>https://</code></td>
+<td><code>blog.full-stacker.com</code></td>
+</tr>
+<tr>
+<td>网站首页</td>
+<td>填博客首页地址，和实际打开的首页保持一致</td>
+<td><code>https://blog.full-stacker.com/</code></td>
+</tr>
+<tr>
+<td>网站名称</td>
+<td>选填，写一个自己能认出来的名字</td>
+<td>我的 Hexo 博客</td>
+</tr>
+<tr>
+<td>行业</td>
+<td>如果页面出现行业选项，选最接近博客内容的一项</td>
+<td>技术博客选计算机、互联网相关行业</td>
+</tr>
+</tbody></table>
+<p>百度官方文档列出的字段是网站域名、网站首页和网站名称，前两项必填。你看到的页面如果多了行业或验证码，按页面提示填写；没有这些项目也不影响创建。</p>
+<p>域名要写完整。我的博客放在 <code>blog</code> 这个子域名下，所以填 <code>blog.full-stacker.com</code>，不要只填 <code>full-stacker.com</code>。</p>
+<ol start="4">
+<li>点击「确定」。创建成功后，页面会自动跳转到「代码管理 → 获取代码」。百度的帮助文档里，这个地方也写作「代码获取」。</li>
+</ol>
+<h3 id="第-3-步：从统计代码里取出-32-位-ID"><a href="#第-3-步：从统计代码里取出-32-位-ID" class="headerlink" title="第 3 步：从统计代码里取出 32 位 ID"></a>第 3 步：从统计代码里取出 32 位 ID</h3><p>获取代码页面默认显示异步分析代码，保留默认选项即可，电脑和手机访问都适用。下面是示例，代码里的 x 是占位符，你需要换成自己后台里的那一串：</p>
+<figure class="highlight html"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="tag">&lt;<span class="name">script</span>&gt;</span><span class="language-javascript"></span></span><br><span class="line"><span class="language-javascript"><span class="keyword">var</span> _hmt = _hmt || [];</span></span><br><span class="line"><span class="language-javascript">(<span class="keyword">function</span>(<span class="params"></span>) &#123;</span></span><br><span class="line"><span class="language-javascript">  <span class="keyword">var</span> hm = <span class="variable language_">document</span>.<span class="title function_">createElement</span>(<span class="string">&quot;script&quot;</span>);</span></span><br><span class="line"><span class="language-javascript">  <span class="comment">// 下面 hm.js? 后面引号内的 32 个字符，就是百度统计 ID</span></span></span><br><span class="line"><span class="language-javascript">  hm.<span class="property">src</span> = <span class="string">&quot;https://hm.baidu.com/hm.js?xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx&quot;</span>;</span></span><br><span class="line"><span class="language-javascript">  <span class="keyword">var</span> s = <span class="variable language_">document</span>.<span class="title function_">getElementsByTagName</span>(<span class="string">&quot;script&quot;</span>)[<span class="number">0</span>];</span></span><br><span class="line"><span class="language-javascript">  s.<span class="property">parentNode</span>.<span class="title function_">insertBefore</span>(hm, s);</span></span><br><span class="line"><span class="language-javascript">&#125;)();</span></span><br><span class="line"><span class="language-javascript"></span><span class="tag">&lt;/<span class="name">script</span>&gt;</span></span><br></pre></td></tr></table></figure>
+
+<p>在代码里找到 <code>hm.js?</code>，从问号后面开始复制，一直复制到后面的引号之前：</p>
+<p><code>https://hm.baidu.com/hm.js?<span style="color: #d93025; font-weight: bold; word-break: break-all;">xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</span></code></p>
+
+<p><span style="color: #d93025;">红色的 32 个字符就是百度统计 ID。</span></p>
+
+<p>这 32 位通常由数字 0–9 和字母 a–f 组成。填写本博客配置时，<strong>不要带上 <code>hm.js?</code> 和引号，也不要把整段 <code>&lt;script&gt;</code> 粘贴进去</strong>。建议先粘贴到记事本里检查一下，前后不要多出空格或换行。</p>
+<p>以后忘了，可以进入 <strong>使用设置 → 代码管理 → 代码获取</strong>（部分版本是 <strong>管理 → 代码管理 → 代码获取</strong>），选中自己的博客；也可以在「网站列表」中点击对应网站的「获取代码」。</p>
+<p>不要为了重新获取代码而删除网站。百度官方说明，删除网站后再重新添加，生成的 ID 会改变，原来的历史数据也会被删除。详见 <a href="https://tongji.baidu.com/holmes/Analytics/%E6%93%8D%E4%BD%9C%E6%89%8B%E5%86%8C/%E4%BD%BF%E7%94%A8%E8%AE%BE%E7%BD%AE/%E4%BB%A3%E7%A0%81%E7%AE%A1%E7%90%86/%E4%BB%A3%E7%A0%81%E5%AE%89%E8%A3%85/%E7%99%BE%E5%BA%A6%E7%BB%9F%E8%AE%A1%E4%BB%A3%E7%A0%81%E4%BB%8B%E7%BB%8D">百度统计代码介绍</a>。</p>
+<h2 id="第三部分：把两个-ID-填进-Hexo-博客"><a href="#第三部分：把两个-ID-填进-Hexo-博客" class="headerlink" title="第三部分：把两个 ID 填进 Hexo 博客"></a>第三部分：把两个 ID 填进 Hexo 博客</h2><h3 id="本博客的配置方法"><a href="#本博客的配置方法" class="headerlink" title="本博客的配置方法"></a>本博客的配置方法</h3><p>打开博客根目录下的 <code>_config.qijun.yml</code>，它和 <code>_config.yml</code> 在同一层。已有 <code>analytics</code> 就替换里面的两个 ID；没有的话，把下面这段加到文件末尾。这段配置需要主题支持，使用其他主题的读者请看下一小节。</p>
+<figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="attr">analytics:</span></span><br><span class="line">  <span class="attr">google:</span> <span class="string">G-XXXXXXXXXX</span>   <span class="comment"># 填入 GA4 衡量 ID，留空则不加载</span></span><br><span class="line">  <span class="attr">baidu:</span> <span class="string">xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</span>   <span class="comment"># 填入百度统计 32 位 ID，留空则不加载</span></span><br></pre></td></tr></table></figure>
+
+<p>填写时注意这几点：</p>
+<ul>
+<li><code>google</code> 和 <code>baidu</code> 前面各缩进两个空格，不要用 Tab。冒号后面也要留一个空格。</li>
+<li>只替换 ID，后面的 <code>#</code> 和注释可以保留，也可以删掉。</li>
+<li>暂时只申请了一个也没关系，另一个留空就不会加载。例如只有 GA4 时：</li>
+</ul>
+<figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="attr">analytics:</span></span><br><span class="line">  <span class="attr">google:</span> <span class="string">G-XXXXXXXXXX</span></span><br><span class="line">  <span class="attr">baidu:</span> <span class="string">&quot;&quot;</span></span><br></pre></td></tr></table></figure>
+
+<p>本博客的 <code>qijun</code> 主题会读取这两个配置。去掉首尾空白后仍为空的 ID 不会输出对应脚本；两个都留空时，页面里不会出现 GA4 或百度统计代码。填入 ID 后，主题会在页面 <code>&lt;head&gt;</code> 里写入统计脚本，并且只在主机名不是 <code>localhost</code>、也不是 <code>127.0.0.1</code> 时加载。GA4 使用 <code>https://www.googletagmanager.com/gtag/js?id=</code> 加上衡量 ID，百度统计使用 <code>https://hm.baidu.com/hm.js?</code> 加上 32 位站点 ID。</p>
+<p>保存后，在博客根目录运行下面的命令，重新生成网站：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">npx hexo clean</span><br><span class="line">npx hexo generate</span><br></pre></td></tr></table></figure>
+
+<p>Hexo 生成的是静态网页，改完本地配置还要部署，线上博客才会更新。本博客通过 GitHub Actions 发布，把配置改动合并或推送到仓库默认分支后，会自动构建并发布。其他博客可以运行 <code>npx hexo deploy</code>，或者使用自己平时的发布方式。</p>
+<h3 id="其他-Hexo-主题或自建主题"><a href="#其他-Hexo-主题或自建主题" class="headerlink" title="其他 Hexo 主题或自建主题"></a>其他 Hexo 主题或自建主题</h3><p>先在主题配置文件或文档里搜索 <code>google</code>、<code>analytics</code>、<code>baidu</code>。不少主题已经留好了填写位置，优先使用主题自带的配置，升级主题时也更方便。填写前看清楚主题要求的是 ID 还是完整代码。</p>
+<p>如果主题没有提供，就在主题的 <code>layout</code> 目录里找到所有页面共用的 <code>head</code> 模板。本博客对应的是 <code>themes/qijun/layout/_partial/head.ejs</code>。把下面两段异步脚本放进公共的 <code>&lt;head&gt;</code> 中，Google 建议紧跟在开头的 <code>&lt;head&gt;</code> 标签后面：</p>
+<figure class="highlight html"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">&lt;!-- Google Analytics 4 --&gt;</span></span><br><span class="line"><span class="tag">&lt;<span class="name">script</span> <span class="attr">async</span> <span class="attr">src</span>=<span class="string">&quot;https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX&quot;</span>&gt;</span><span class="tag">&lt;/<span class="name">script</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;<span class="name">script</span>&gt;</span><span class="language-javascript"></span></span><br><span class="line"><span class="language-javascript">  <span class="variable language_">window</span>.<span class="property">dataLayer</span> = <span class="variable language_">window</span>.<span class="property">dataLayer</span> || [];</span></span><br><span class="line"><span class="language-javascript">  <span class="keyword">function</span> <span class="title function_">gtag</span>(<span class="params"></span>)&#123;dataLayer.<span class="title function_">push</span>(<span class="variable language_">arguments</span>);&#125;</span></span><br><span class="line"><span class="language-javascript">  <span class="title function_">gtag</span>(<span class="string">&#x27;js&#x27;</span>, <span class="keyword">new</span> <span class="title class_">Date</span>());</span></span><br><span class="line"><span class="language-javascript">  <span class="title function_">gtag</span>(<span class="string">&#x27;config&#x27;</span>, <span class="string">&#x27;G-XXXXXXXXXX&#x27;</span>);</span></span><br><span class="line"><span class="language-javascript"></span><span class="tag">&lt;/<span class="name">script</span>&gt;</span></span><br><span class="line"></span><br><span class="line"><span class="comment">&lt;!-- 百度统计 --&gt;</span></span><br><span class="line"><span class="tag">&lt;<span class="name">script</span>&gt;</span><span class="language-javascript"></span></span><br><span class="line"><span class="language-javascript"><span class="keyword">var</span> _hmt = _hmt || [];</span></span><br><span class="line"><span class="language-javascript">(<span class="keyword">function</span>(<span class="params"></span>) &#123;</span></span><br><span class="line"><span class="language-javascript">  <span class="keyword">var</span> hm = <span class="variable language_">document</span>.<span class="title function_">createElement</span>(<span class="string">&quot;script&quot;</span>);</span></span><br><span class="line"><span class="language-javascript">  hm.<span class="property">src</span> = <span class="string">&quot;https://hm.baidu.com/hm.js?xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx&quot;</span>;</span></span><br><span class="line"><span class="language-javascript">  <span class="keyword">var</span> s = <span class="variable language_">document</span>.<span class="title function_">getElementsByTagName</span>(<span class="string">&quot;script&quot;</span>)[<span class="number">0</span>];</span></span><br><span class="line"><span class="language-javascript">  s.<span class="property">parentNode</span>.<span class="title function_">insertBefore</span>(hm, s);</span></span><br><span class="line"><span class="language-javascript">&#125;)();</span></span><br><span class="line"><span class="language-javascript"></span><span class="tag">&lt;/<span class="name">script</span>&gt;</span></span><br></pre></td></tr></table></figure>
+
+<p>Google 代码里有两处 <code>G-XXXXXXXXXX</code>，都要换成同一个衡量 ID。百度的代码建议直接从自己的百度统计后台复制整段；原代码如果写的是 <code>//hm.baidu.com/...</code>，会自动跟随当前网页使用的协议，保留原样即可。</p>
+<p>Google 在 2026 年 11 月更新了默认安装代码。你现在从 GA4 后台手动添加代码时，可能会看到下面这种形式：</p>
+<figure class="highlight html"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">&lt;!-- Google tag --&gt;</span></span><br><span class="line"><span class="tag">&lt;<span class="name">script</span> <span class="attr">async</span> <span class="attr">src</span>=<span class="string">&quot;https://www.googletagmanager.com/gtm.js?id=G-XXXXXXXXXX&quot;</span>&gt;</span><span class="tag">&lt;/<span class="name">script</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;<span class="name">script</span>&gt;</span><span class="language-javascript"></span></span><br><span class="line"><span class="language-javascript">  <span class="variable language_">window</span>.<span class="property">dataLayer</span> = <span class="variable language_">window</span>.<span class="property">dataLayer</span> || [];</span></span><br><span class="line"><span class="language-javascript">  <span class="keyword">function</span> <span class="title function_">gtag</span>(<span class="params"></span>)&#123;dataLayer.<span class="title function_">push</span>(<span class="variable language_">arguments</span>);&#125;</span></span><br><span class="line"><span class="language-javascript">  <span class="title function_">gtag</span>(<span class="string">&#x27;js&#x27;</span>, <span class="keyword">new</span> <span class="title class_">Date</span>());</span></span><br><span class="line"><span class="language-javascript"></span><span class="tag">&lt;/<span class="name">script</span>&gt;</span></span><br></pre></td></tr></table></figure>
+
+<p>手动接入时，直接使用后台提供的整段代码就可以。前面的 <code>gtag.js</code> 写法，Google 说明已安装的网站仍能继续使用。<strong>两种 Google 代码只装一种</strong>，也不要给新版 <code>gtm.js</code> 代码额外加上 <code>gtag(&#39;config&#39;, ...)</code>。详情见 <a href="https://developers.google.com/tag-platform/gtagjs">Google 代码说明</a>。如果已经通过主题配置填了 ID，就不要再手动添加脚本，否则可能重复统计。</p>
+<h2 id="第四部分：上线后用-3-分钟检查统计有没有生效"><a href="#第四部分：上线后用-3-分钟检查统计有没有生效" class="headerlink" title="第四部分：上线后用 3 分钟检查统计有没有生效"></a>第四部分：上线后用 3 分钟检查统计有没有生效</h2><p>等网站部署完成后再检查。下面打开的都应该是线上博客，不是自己电脑上的预览地址。</p>
+<h3 id="第-1-步：用无痕窗口查看统计请求"><a href="#第-1-步：用无痕窗口查看统计请求" class="headerlink" title="第 1 步：用无痕窗口查看统计请求"></a>第 1 步：用无痕窗口查看统计请求</h3><ol>
+<li>用 Chrome 打开一个无痕窗口。Chrome 的无痕窗口默认不运行大多数扩展，可以避开广告拦截插件。如果你允许过广告拦截插件在无痕模式下运行，先把它临时关掉。</li>
+<li>打开自己的线上博客，按 <strong>F12</strong> 打开开发者工具。Mac 上也可以按 <strong>Command + Option + I</strong>，Windows 上可以按 <strong>Ctrl + Shift + I</strong>。</li>
+<li>点击 <strong>Network（网络）</strong>，筛选类型选 <strong>All（全部）</strong>，勾选 <strong>Disable cache（停用缓存）</strong>，然后刷新页面。开发者工具要在刷新前打开，才能记录到页面加载时发出的请求。</li>
+<li>在 Network 的筛选框里依次输入下面的词，每查完一个就清空，再查下一个。</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>搜索内容</th>
+<th>正常情况下能看到什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>gtag</code></td>
+<td>Google 统计脚本 <code>googletagmanager.com/gtag/js</code> 的请求；使用新版 Google 代码时，改搜 <code>gtm.js</code></td>
+</tr>
+<tr>
+<td><code>collect</code></td>
+<td>发往 Google Analytics 的上报请求。返回 204 也属于正常情况</td>
+</tr>
+<tr>
+<td><code>hm.js</code></td>
+<td><code>hm.baidu.com/hm.js</code> 的请求，说明百度统计脚本已加载</td>
+</tr>
+<tr>
+<td><code>hm.gif</code></td>
+<td><code>hm.baidu.com/hm.gif</code> 的请求，说明百度统计正在上报访问</td>
+</tr>
+</tbody></table>
+<p>脚本加载成功，只代表浏览器拿到了统计代码，所以还要确认有上报请求。点开请求可以查看详细地址，核对里面的 ID 是否和自己填写的一致。在国内测试 GA4，需要保证测试用的浏览器能够访问 Google。</p>
+<h3 id="第-2-步：到两个后台查看访问记录"><a href="#第-2-步：到两个后台查看访问记录" class="headerlink" title="第 2 步：到两个后台查看访问记录"></a>第 2 步：到两个后台查看访问记录</h3><ul>
+<li><strong>GA4：</strong> 打开 Google Analytics，选中自己的博客，点击左侧 <strong>报告 → 实时</strong>。保持测试页面打开，或者再点进一篇文章，看看实时报告中有没有活跃用户和对应的网页。</li>
+<li><strong>百度统计：</strong> 选中自己的网站，打开 <strong>代码管理 → 代码安装检查</strong>，查看首页代码状态，显示「代码安装正确」即可。如果显示「未发起检查」，点击刷新。然后打开 <strong>实时访客</strong> 报告，查看有没有刚才访问的页面。</li>
+</ul>
+<p>百度的自动检查只能作为参考。官方说明，如果首页地址会跳转，或者统计代码通过外部 JavaScript 加载，自动检查可能提示未检测到代码。这时以浏览器里的请求和实时访客报告为准。</p>
+<p>Google 说明，新的媒体资源最长可能需要 30 分钟才开始收集数据；百度说明，正确安装后一般 20 分钟左右可以查看数据。刚上线时没看到记录，等一会儿再刷新就好。完整的汇总报表还会更晚一些。</p>
+<h2 id="常见问题"><a href="#常见问题" class="headerlink" title="常见问题"></a>常见问题</h2><h3 id="自己测不到，是不是没装好？"><a href="#自己测不到，是不是没装好？" class="headerlink" title="自己测不到，是不是没装好？"></a>自己测不到，是不是没装好？</h3><p>先检查浏览器。广告拦截插件会拦截统计请求，无痕窗口里如果允许了这些扩展，同样会被拦截。<a href="https://support.apple.com/zh-cn/guide/safari/sfri40732/mac">Safari 的防跨站跟踪</a>会限制网站跟踪，Safari 上安装的内容拦截器也可能拦住统计代码。测 GA4 时建议换一个没装扩展的 Chrome。</p>
+<p>如果还是没有数据，在线上页面右键选择「查看网页源代码」，搜索自己填写的 ID。找不到的话，检查是否已经部署成功、配置有没有写错，以及浏览器或 CDN 是否还缓存着旧页面。</p>
+<h3 id="本地预览会不会污染统计数据？"><a href="#本地预览会不会污染统计数据？" class="headerlink" title="本地预览会不会污染统计数据？"></a>本地预览会不会污染统计数据？</h3><p>如果不加限制，会的。用 <code>hexo server</code> 打开 <code>localhost:4000</code> 或 <code>127.0.0.1</code> 预览文章时，反复刷新也可能被记成访问。</p>
+<p>使用主题配置的话，可以打开本地预览，用前面的 Network 方法检查一次。本地页面没有发出统计请求，说明主题已经排除了本地访问。本博客主题在 <code>localhost</code> 和 <code>127.0.0.1</code> 上会直接跳过统计脚本，不会上报。</p>
+<p>自己维护主题的读者，可以用下面这段代码让统计只在正式域名下运行。<strong>它会替代第三部分手动添加的两段代码</strong>，不要叠加使用：</p>
+<figure class="highlight html"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br></pre></td><td class="code"><pre><span class="line"><span class="tag">&lt;<span class="name">script</span>&gt;</span><span class="language-javascript"></span></span><br><span class="line"><span class="language-javascript">(<span class="keyword">function</span> (<span class="params"></span>) &#123;</span></span><br><span class="line"><span class="language-javascript">  <span class="comment">// 换成自己的博客域名；localhost 等其他地址不会上报</span></span></span><br><span class="line"><span class="language-javascript">  <span class="keyword">if</span> (<span class="variable language_">window</span>.<span class="property">location</span>.<span class="property">hostname</span> !== <span class="string">&quot;blog.full-stacker.com&quot;</span>) <span class="keyword">return</span>;</span></span><br><span class="line"><span class="language-javascript"></span></span><br><span class="line"><span class="language-javascript">  <span class="keyword">var</span> googleId = <span class="string">&quot;G-XXXXXXXXXX&quot;</span>;</span></span><br><span class="line"><span class="language-javascript">  <span class="keyword">var</span> baiduId = <span class="string">&quot;xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx&quot;</span>;</span></span><br><span class="line"><span class="language-javascript"></span></span><br><span class="line"><span class="language-javascript">  <span class="variable language_">window</span>.<span class="property">dataLayer</span> = <span class="variable language_">window</span>.<span class="property">dataLayer</span> || [];</span></span><br><span class="line"><span class="language-javascript">  <span class="variable language_">window</span>.<span class="property">gtag</span> = <span class="variable language_">window</span>.<span class="property">gtag</span> || <span class="keyword">function</span> (<span class="params"></span>) &#123; <span class="variable language_">window</span>.<span class="property">dataLayer</span>.<span class="title function_">push</span>(<span class="variable language_">arguments</span>); &#125;;</span></span><br><span class="line"><span class="language-javascript">  <span class="variable language_">window</span>.<span class="title function_">gtag</span>(<span class="string">&quot;js&quot;</span>, <span class="keyword">new</span> <span class="title class_">Date</span>());</span></span><br><span class="line"><span class="language-javascript"></span></span><br><span class="line"><span class="language-javascript">  <span class="keyword">var</span> g = <span class="variable language_">document</span>.<span class="title function_">createElement</span>(<span class="string">&quot;script&quot;</span>);</span></span><br><span class="line"><span class="language-javascript">  g.<span class="property">async</span> = <span class="literal">true</span>;</span></span><br><span class="line"><span class="language-javascript">  g.<span class="property">src</span> = <span class="string">&quot;https://www.googletagmanager.com/gtm.js?id=&quot;</span> + googleId;</span></span><br><span class="line"><span class="language-javascript">  <span class="variable language_">document</span>.<span class="property">head</span>.<span class="title function_">appendChild</span>(g);</span></span><br><span class="line"><span class="language-javascript"></span></span><br><span class="line"><span class="language-javascript">  <span class="variable language_">window</span>.<span class="property">_hmt</span> = <span class="variable language_">window</span>.<span class="property">_hmt</span> || [];</span></span><br><span class="line"><span class="language-javascript">  <span class="keyword">var</span> hm = <span class="variable language_">document</span>.<span class="title function_">createElement</span>(<span class="string">&quot;script&quot;</span>);</span></span><br><span class="line"><span class="language-javascript">  hm.<span class="property">async</span> = <span class="literal">true</span>;</span></span><br><span class="line"><span class="language-javascript">  hm.<span class="property">src</span> = <span class="string">&quot;https://hm.baidu.com/hm.js?&quot;</span> + baiduId;</span></span><br><span class="line"><span class="language-javascript">  <span class="variable language_">document</span>.<span class="property">head</span>.<span class="title function_">appendChild</span>(hm);</span></span><br><span class="line"><span class="language-javascript">&#125;)();</span></span><br><span class="line"><span class="language-javascript"></span><span class="tag">&lt;/<span class="name">script</span>&gt;</span></span><br></pre></td></tr></table></figure>
+
+<p>这段示例使用 Google 当前默认的 <code>gtm.js</code> 加载方式。只需要其中一种统计时，删掉另一种对应的代码即可。如果不想改主题代码，本地预览时可以开启浏览器的广告拦截功能，阻止这些统计请求发出。</p>
+<h3 id="HTTP、HTTPS-和域名前的-www-要怎么统一？"><a href="#HTTP、HTTPS-和域名前的-www-要怎么统一？" class="headerlink" title="HTTP、HTTPS 和域名前的 www 要怎么统一？"></a>HTTP、HTTPS 和域名前的 www 要怎么统一？</h3><p>在浏览器里打开自己的博客，看地址栏最后停留在哪个网址，以这个地址为准。</p>
+<ul>
+<li>博客启用了 HTTPS，GA4 的网站网址、百度统计的网站首页，以及 Hexo 根目录 <code>_config.yml</code> 中的 <code>url</code>，都统一使用 HTTPS。统计脚本也要用 HTTPS 加载，避免 HTTPS 页面拦截 HTTP 资源。</li>
+<li><code>example.com</code> 和 <code>www.example.com</code> 不是同一个主机名。如果访问其中一个会跳转到另一个，就填跳转后的那个。如果两个地址都能单独打开，建议在托管平台设置跳转，统一到一个正式地址。</li>
+<li>本博客使用 <code>blog.full-stacker.com</code>，前面没有 <code>www</code>，填写时也不要额外加上。</li>
+</ul>
+<h3 id="怎么把-GA4-关联到-Google-Search-Console？"><a href="#怎么把-GA4-关联到-Google-Search-Console？" class="headerlink" title="怎么把 GA4 关联到 Google Search Console？"></a>怎么把 GA4 关联到 Google Search Console？</h3><p>GA4 可以看出读者是不是从 Google 搜索来的。想知道读者具体搜了哪些词，还需要关联 Google Search Console。</p>
+<ol>
+<li>打开 <a href="https://search.google.com/search-console/">Google Search Console</a>，添加自己的博客并验证网站所有权。还没验证的话，也可以在关联过程中按提示完成验证。</li>
+<li>回到 GA4，进入 <strong>管理 → 产品关联 → Search Console 关联</strong>，点击「关联」。</li>
+<li>点击「选择账号」，选择自己博客对应的 Search Console 媒体资源，点击「确认」，再点击「下一步」。</li>
+<li>选择博客对应的网站数据流，点击「下一步」，检查设置后提交。</li>
+<li>Search Console 报告默认不会发布到左侧导航。可以在左侧导航的「库」中找到这个报告集合，再发布它。</li>
+</ol>
+<p>关联时，你需要拥有 GA4 媒体资源的「编辑者」权限，并且是对应 Search Console 媒体资源的已验证所有者。Google 说明，Search Console 的数据会在收集 48 小时后提供，所以刚关联完看不到搜索词，不用急着重新设置。</p>
+<h2 id="发布前再检查一遍"><a href="#发布前再检查一遍" class="headerlink" title="发布前再检查一遍"></a>发布前再检查一遍</h2><ol>
+<li>GA4 填的是以 <code>G-</code> 开头的完整衡量 ID。</li>
+<li>百度统计填的只有 <code>hm.js?</code> 后面的 32 个字符。</li>
+<li>配置已经保存，博客已经重新生成并发布。</li>
+<li>线上博客在无痕窗口中发出了统计请求，两个后台都能看到访问记录。</li>
+</ol>
+<p>刚装好的几个小时数据通常很少，过几天再来看读者从哪里来、哪篇文章读的人多，会更有参考价值。</p>
+<h2 id="官方参考"><a href="#官方参考" class="headerlink" title="官方参考"></a>官方参考</h2><ul>
+<li><a href="https://analytics.google.com/">Google Analytics</a></li>
+<li><a href="https://support.google.com/analytics/answer/9304153?hl=zh-Hans">为网站和应用设置 Google Analytics</a></li>
+<li><a href="https://support.google.com/analytics/answer/9539598?hl=zh-Hans">查找 Google Analytics 衡量 ID</a></li>
+<li><a href="https://developers.google.com/tag-platform/gtagjs">使用 gtag.js 设置 Google 代码</a></li>
+<li><a href="https://support.google.com/analytics/answer/9271392?hl=zh-Hans">Google Analytics 实时报告</a></li>
+<li><a href="https://support.google.com/analytics/answer/10737381?hl=zh-Hans">将 Search Console 与 Google Analytics 相关联</a></li>
+<li><a href="https://search.google.com/search-console/">Google Search Console</a></li>
+<li><a href="https://tongji.baidu.com/">百度统计官网</a></li>
+<li><a href="https://tongji.baidu.com/holmes/Analytics/%E6%93%8D%E4%BD%9C%E6%89%8B%E5%86%8C/%E4%BD%BF%E7%94%A8%E8%AE%BE%E7%BD%AE/%E8%B4%A6%E6%88%B7%E8%AE%BE%E7%BD%AE/%E7%BD%91%E7%AB%99%E5%88%97%E8%A1%A8">百度统计：网站列表与新增网站</a></li>
+<li><a href="https://tongji.baidu.com/holmes/Analytics/%E6%93%8D%E4%BD%9C%E6%89%8B%E5%86%8C/%E4%BD%BF%E7%94%A8%E8%AE%BE%E7%BD%AE/%E4%BB%A3%E7%A0%81%E7%AE%A1%E7%90%86/%E4%BB%A3%E7%A0%81%E5%AE%89%E8%A3%85/%E7%BB%9F%E8%AE%A1%E4%BB%A3%E7%A0%81%E8%8E%B7%E5%8F%96">百度统计：统计代码获取</a></li>
+<li><a href="https://tongji.baidu.com/holmes/Analytics/%E6%93%8D%E4%BD%9C%E6%89%8B%E5%86%8C/%E4%BD%BF%E7%94%A8%E8%AE%BE%E7%BD%AE/%E4%BB%A3%E7%A0%81%E7%AE%A1%E7%90%86/%E4%BB%A3%E7%A0%81%E6%A3%80%E6%9F%A5/%E4%BB%A3%E7%A0%81%E8%87%AA%E5%8A%A8%E6%A3%80%E6%9F%A5%E5%8F%8A%E7%8A%B6%E6%80%81%E8%AF%B4%E6%98%8E">百度统计：代码自动检查及状态说明</a></li>
+<li><a href="https://tongji.baidu.com/holmes/Analytics/%E6%93%8D%E4%BD%9C%E6%89%8B%E5%86%8C/%E6%A6%82%E5%86%B5/%E6%B5%81%E9%87%8F%E5%88%86%E6%9E%90/%E5%AE%9E%E6%97%B6%E8%AE%BF%E5%AE%A2">百度统计：实时访客</a></li>
+<li><a href="https://support.apple.com/zh-cn/guide/safari/sfri40732/mac">Safari 浏览器：阻止跨站跟踪</a></li>
+</ul>
+</div>
+
+      <footer class="post-footer">
+        
+        <p class="post-actions">
+          <a class="btn-ghost" href="/2026/12/30/hexo-ga4-baidu-analytics-guide/index.md" download="Hexo 博客访问统计教程：如何申请 GA4 和百度统计 ID 并接入博客.md">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>
+            下载 Markdown
+          </a>
+        </p>
+        
+
+        
+        
+        <nav class="related-posts" aria-label="相关文章">
+          <h2 class="related-title">相关文章</h2>
+          <ul>
+            
+              <li><a href="/2026/03/12/%E4%BB%8E%E9%9B%B6%E5%88%B0%E4%B8%80%EF%BC%9AHexo%20%E5%8D%9A%E5%AE%A2%E5%8D%87%E7%BA%A7%E4%B8%8E%20Next%20%E4%B8%BB%E9%A2%98%E9%85%8D%E7%BD%AE%E5%AE%8C%E6%95%B4%E6%8C%87%E5%8D%97-1/">从零到一：Hexo 博客升级与 Next 主题配置完整指南</a></li>
+            
+          </ul>
+        </nav>
+        
+
+        
+        <nav class="post-nav" aria-label="上下篇">
+          <span></span>
+          
+            <a class="post-nav-item next" href="/2026/12/30/google-ai-pro-student-reverification/" rel="next">
+              <span class="label">下一篇 →</span><span class="name">Google AI Pro 重新验证学生身份教程：忘了当初认证的学校、找不到 SheerID 邮件怎么办</span>
+            </a>
+          
+        </nav>
+        
+
+        
+<section class="comments" id="comments" aria-label="评论">
+  <h2 class="comments-title">评论</h2>
+  <div id="utterances-host" class="utterances-host">
+    <noscript>启用 JavaScript 后才能查看评论。</noscript>
+  </div>
+</section>
+
+
+      </footer>
+    </div>
+
+    
+    <aside class="toc-aside" aria-label="文章目录">
+      <div class="toc-box">
+        <p class="toc-title">目录</p>
+        <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E8%A6%81%E5%90%8C%E6%97%B6%E7%94%A8-GA4-%E5%92%8C%E7%99%BE%E5%BA%A6%E7%BB%9F%E8%AE%A1"><span class="toc-text">为什么要同时用 GA4 和百度统计</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%AC%AC%E4%B8%80%E9%83%A8%E5%88%86%EF%BC%9A%E7%94%B3%E8%AF%B7-Google-Analytics-4-%E7%9A%84%E8%A1%A1%E9%87%8F-ID"><span class="toc-text">第一部分：申请 Google Analytics 4 的衡量 ID</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%AC%AC-1-%E6%AD%A5%EF%BC%9A%E7%99%BB%E5%BD%95%E5%B9%B6%E5%88%9B%E5%BB%BA%E8%B4%A6%E5%8F%B7"><span class="toc-text">第 1 步：登录并创建账号</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%AC%AC-2-%E6%AD%A5%EF%BC%9A%E5%88%9B%E5%BB%BA%E5%AA%92%E4%BD%93%E8%B5%84%E6%BA%90%EF%BC%8C%E6%97%B6%E5%8C%BA%E9%80%89%E5%8C%97%E4%BA%AC%E6%97%B6%E9%97%B4"><span class="toc-text">第 2 步：创建媒体资源，时区选北京时间</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%AC%AC-3-%E6%AD%A5%EF%BC%9A%E6%B7%BB%E5%8A%A0%E7%BD%91%E7%AB%99%E6%95%B0%E6%8D%AE%E6%B5%81%EF%BC%8C%E5%A4%8D%E5%88%B6%E8%A1%A1%E9%87%8F-ID"><span class="toc-text">第 3 步：添加网站数据流，复制衡量 ID</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BB%A5%E5%90%8E%E5%BF%98%E4%BA%86%EF%BC%8C%E5%8E%BB%E5%93%AA%E9%87%8C%E6%89%BE%E5%9B%9E-GA4-%E7%9A%84-ID"><span class="toc-text">以后忘了，去哪里找回 GA4 的 ID</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%AC%AC%E4%BA%8C%E9%83%A8%E5%88%86%EF%BC%9A%E7%94%B3%E8%AF%B7%E7%99%BE%E5%BA%A6%E7%BB%9F%E8%AE%A1%E7%9A%84-32-%E4%BD%8D-ID"><span class="toc-text">第二部分：申请百度统计的 32 位 ID</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%AC%AC-1-%E6%AD%A5%EF%BC%9A%E7%99%BB%E5%BD%95%E7%99%BE%E5%BA%A6%E7%BB%9F%E8%AE%A1"><span class="toc-text">第 1 步：登录百度统计</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%AC%AC-2-%E6%AD%A5%EF%BC%9A%E6%96%B0%E5%A2%9E%E7%BD%91%E7%AB%99"><span class="toc-text">第 2 步：新增网站</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%AC%AC-3-%E6%AD%A5%EF%BC%9A%E4%BB%8E%E7%BB%9F%E8%AE%A1%E4%BB%A3%E7%A0%81%E9%87%8C%E5%8F%96%E5%87%BA-32-%E4%BD%8D-ID"><span class="toc-text">第 3 步：从统计代码里取出 32 位 ID</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%AC%AC%E4%B8%89%E9%83%A8%E5%88%86%EF%BC%9A%E6%8A%8A%E4%B8%A4%E4%B8%AA-ID-%E5%A1%AB%E8%BF%9B-Hexo-%E5%8D%9A%E5%AE%A2"><span class="toc-text">第三部分：把两个 ID 填进 Hexo 博客</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%9C%AC%E5%8D%9A%E5%AE%A2%E7%9A%84%E9%85%8D%E7%BD%AE%E6%96%B9%E6%B3%95"><span class="toc-text">本博客的配置方法</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%85%B6%E4%BB%96-Hexo-%E4%B8%BB%E9%A2%98%E6%88%96%E8%87%AA%E5%BB%BA%E4%B8%BB%E9%A2%98"><span class="toc-text">其他 Hexo 主题或自建主题</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%AC%AC%E5%9B%9B%E9%83%A8%E5%88%86%EF%BC%9A%E4%B8%8A%E7%BA%BF%E5%90%8E%E7%94%A8-3-%E5%88%86%E9%92%9F%E6%A3%80%E6%9F%A5%E7%BB%9F%E8%AE%A1%E6%9C%89%E6%B2%A1%E6%9C%89%E7%94%9F%E6%95%88"><span class="toc-text">第四部分：上线后用 3 分钟检查统计有没有生效</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%AC%AC-1-%E6%AD%A5%EF%BC%9A%E7%94%A8%E6%97%A0%E7%97%95%E7%AA%97%E5%8F%A3%E6%9F%A5%E7%9C%8B%E7%BB%9F%E8%AE%A1%E8%AF%B7%E6%B1%82"><span class="toc-text">第 1 步：用无痕窗口查看统计请求</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%AC%AC-2-%E6%AD%A5%EF%BC%9A%E5%88%B0%E4%B8%A4%E4%B8%AA%E5%90%8E%E5%8F%B0%E6%9F%A5%E7%9C%8B%E8%AE%BF%E9%97%AE%E8%AE%B0%E5%BD%95"><span class="toc-text">第 2 步：到两个后台查看访问记录</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98"><span class="toc-text">常见问题</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%87%AA%E5%B7%B1%E6%B5%8B%E4%B8%8D%E5%88%B0%EF%BC%8C%E6%98%AF%E4%B8%8D%E6%98%AF%E6%B2%A1%E8%A3%85%E5%A5%BD%EF%BC%9F"><span class="toc-text">自己测不到，是不是没装好？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%9C%AC%E5%9C%B0%E9%A2%84%E8%A7%88%E4%BC%9A%E4%B8%8D%E4%BC%9A%E6%B1%A1%E6%9F%93%E7%BB%9F%E8%AE%A1%E6%95%B0%E6%8D%AE%EF%BC%9F"><span class="toc-text">本地预览会不会污染统计数据？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#HTTP%E3%80%81HTTPS-%E5%92%8C%E5%9F%9F%E5%90%8D%E5%89%8D%E7%9A%84-www-%E8%A6%81%E6%80%8E%E4%B9%88%E7%BB%9F%E4%B8%80%EF%BC%9F"><span class="toc-text">HTTP、HTTPS 和域名前的 www 要怎么统一？</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%80%8E%E4%B9%88%E6%8A%8A-GA4-%E5%85%B3%E8%81%94%E5%88%B0-Google-Search-Console%EF%BC%9F"><span class="toc-text">怎么把 GA4 关联到 Google Search Console？</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8F%91%E5%B8%83%E5%89%8D%E5%86%8D%E6%A3%80%E6%9F%A5%E4%B8%80%E9%81%8D"><span class="toc-text">发布前再检查一遍</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%AE%98%E6%96%B9%E5%8F%82%E8%80%83"><span class="toc-text">官方参考</span></a></li></ol>
+      </div>
+    </aside>
+    
+  </div>
+</article>
+
+  </main>
+  <footer class="site-footer">
+  <div class="container footer-inner">
+    <p>
+      © 2016 – 2026
+      骐骏
+      
+    </p>
+    <p class="footer-links">
+      <a href="/atom.xml">RSS</a>
+      <a href="/sitemap.xml">站点地图</a>
+      <a href="/llms.txt">llms.txt</a>
+      <span class="dot">·</span>
+      <span>Powered by <a href="https://hexo.io" target="_blank" rel="noopener">Hexo</a></span>
+    </p>
+    
+    <p class="footer-stats">
+      <span id="busuanzi_container_site_pv" style="display:none">总访问 <span id="busuanzi_value_site_pv"></span> 次</span>
+      <span id="busuanzi_container_site_uv" style="display:none">访客 <span id="busuanzi_value_site_uv"></span> 人</span>
+    </p>
+    
+  </div>
+</footer>
+
+<button class="to-top" id="to-top" type="button" aria-label="回到顶部" hidden>
+  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 14 6-6 6 6"/></svg>
+</button>
+
+<div class="search" id="search" role="dialog" aria-modal="true" aria-label="站内搜索" hidden>
+  <div class="search-backdrop" data-close></div>
+  <div class="search-panel">
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="search-input" type="search" placeholder="搜索文章标题和正文…" autocomplete="off" spellcheck="false" aria-label="搜索关键词">
+      <kbd>Esc</kbd>
+    </div>
+    <div class="search-status" id="search-status" aria-live="polite"></div>
+    <ul class="search-results" id="search-results"></ul>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox" hidden><img alt=""></div>
+
+
+<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+
+
+  <script src="/js/main.js?v=my9sgmis" defer></script>
+</body>
+</html>

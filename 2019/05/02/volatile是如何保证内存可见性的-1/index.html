@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>volatile是如何保证内存可见性的 | 骐骏的博客</title>
+<meta name="description" content="volatile强制线程从主内存读写，并借助锁指令和MESI协议保证可见性，但不保证原子性；自增可用原子类CAS保护，它还能通过内存屏障禁止指令重排序。">
+<meta name="author" content="骐骏">
+
+<meta name="google-site-verification" content="l9PeDT2yGZvmri323P6l3gfVlPlCEqwLaGb5OdyE2WI">
+
+
+<meta name="msvalidate.01" content="34E0689AD344D914C2452BF6DF21D2C3">
+
+
+<meta name="baidu-site-verification" content="codeva-5ZxEYrkE4x">
+
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0a09" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://blog.full-stacker.com/2019/05/02/volatile%E6%98%AF%E5%A6%82%E4%BD%95%E4%BF%9D%E8%AF%81%E5%86%85%E5%AD%98%E5%8F%AF%E8%A7%81%E6%80%A7%E7%9A%84-1/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="骐骏的博客">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="volatile是如何保证内存可见性的">
+<meta property="og:description" content="volatile强制线程从主内存读写，并借助锁指令和MESI协议保证可见性，但不保证原子性；自增可用原子类CAS保护，它还能通过内存屏障禁止指令重排序。">
+<meta property="og:url" content="https://blog.full-stacker.com/2019/05/02/volatile%E6%98%AF%E5%A6%82%E4%BD%95%E4%BF%9D%E8%AF%81%E5%86%85%E5%AD%98%E5%8F%AF%E8%A7%81%E6%80%A7%E7%9A%84-1/">
+<meta property="og:image" content="https://blog.full-stacker.com/images/avatar.jpg">
+
+<meta property="article:published_time" content="2019-05-02T14:51:20.000Z">
+<meta property="article:modified_time" content="2021-08-22T16:29:31.000Z">
+<meta property="article:author" content="骐骏">
+
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="volatile是如何保证内存可见性的">
+<meta name="twitter:description" content="volatile强制线程从主内存读写，并借助锁指令和MESI协议保证可见性，但不保证原子性；自增可用原子类CAS保护，它还能通过内存屏障禁止指令重排序。">
+<meta name="twitter:image" content="https://blog.full-stacker.com/images/avatar.jpg">
+
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"volatile是如何保证内存可见性的","description":"volatile强制线程从主内存读写，并借助锁指令和MESI协议保证可见性，但不保证原子性；自增可用原子类CAS保护，它还能通过内存屏障禁止指令重排序。","datePublished":"2019-05-02T14:51:20.000Z","dateModified":"2021-08-22T16:29:31.000Z","author":{"@type":"Person","name":"骐骏","url":"https://blog.full-stacker.com"},"publisher":{"@type":"Person","name":"骐骏","url":"https://blog.full-stacker.com"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://blog.full-stacker.com/2019/05/02/volatile%E6%98%AF%E5%A6%82%E4%BD%95%E4%BF%9D%E8%AF%81%E5%86%85%E5%AD%98%E5%8F%AF%E8%A7%81%E6%80%A7%E7%9A%84-1/"},"url":"https://blog.full-stacker.com/2019/05/02/volatile%E6%98%AF%E5%A6%82%E4%BD%95%E4%BF%9D%E8%AF%81%E5%86%85%E5%AD%98%E5%8F%AF%E8%A7%81%E6%80%A7%E7%9A%84-1/","image":"https://blog.full-stacker.com/images/avatar.jpg","inLanguage":"zh-CN","keywords":"volatile, 可见性, 原子性"}</script>
+
+
+<link rel="icon" href="/favicon.ico">
+<link rel="alternate" type="application/atom+xml" title="骐骏的博客" href="/atom.xml">
+<link rel="alternate" type="text/markdown" title="llms.txt" href="/llms.txt">
+
+
+<script>(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.dataset.theme=t}catch(e){}})()</script>
+
+
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-webfont@1.7.0/style.css" media="print" onload="this.media='all'">
+
+<link rel="stylesheet" href="/css/main.css?v=my9sgmiw">
+
+
+<style>:root{--font-heading:"LXGW WenKai Screen",var(--font-heading-fallback)}</style>
+
+<script>window.__QJ={"root":"/","search":"/search.xml","utterances":{"repo":"iqijun/iqijun.github.io","issueTerm":"pathname"}}</script>
+
+<script>
+(function () {
+  if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') return;
+  
+  var googleId = "GTM-WWGNZB77";
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+  window.gtag('js', new Date());
+  var ga = document.createElement('script');
+  ga.async = true;
+  
+  ga.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(googleId);
+  
+  document.head.appendChild(ga);
+  
+  
+  var baiduId = "512e75c4fc0966bc5bcd6fe659edc316";
+  window._hmt = window._hmt || [];
+  var hm = document.createElement('script');
+  hm.async = true;
+  hm.src = 'https://hm.baidu.com/hm.js?' + encodeURIComponent(baiduId);
+  document.head.appendChild(hm);
+  
+})();
+</script>
+
+
+<meta name="generator" content="Hexo 8.1.1"></head>
+<body class="is-post">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header" id="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="骐骏的博客">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">骐骏的博客</span>
+    </a>
+
+    <nav class="nav" id="nav" aria-label="主导航">
+      
+        <a class="nav-link" href="/">首页</a>
+      
+        <a class="nav-link" href="/archives/">归档</a>
+      
+        <a class="nav-link" href="/categories/">分类</a>
+      
+        <a class="nav-link" href="/tags/">标签</a>
+      
+        <a class="nav-link" href="/about/">关于</a>
+      
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn" id="search-open" type="button" aria-label="搜索（按 / 键）" title="搜索（/）">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </button>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="切换深色模式" title="切换深色模式">
+        <svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="菜单" aria-expanded="false" aria-controls="nav">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+</header>
+
+  <main id="main" class="site-main">
+    
+<article class="post">
+  <header class="container post-header">
+    
+    <h1 class="post-title">volatile是如何保证内存可见性的</h1>
+
+    <div class="post-meta">
+      <time datetime="2019-05-02T14:51:20.000Z">2019-05-02</time>
+      
+        <span class="dot">·</span><span>更新于 <time datetime="2021-08-22T16:29:31.000Z">2021-08-22</time></span>
+      
+      <span class="dot">·</span><span>735 字</span>
+      <span class="dot">·</span><span>2 分钟阅读</span>
+      
+        <span class="dot">·</span><span id="busuanzi_container_page_pv" style="display:none">阅读 <span id="busuanzi_value_page_pv"></span></span>
+      
+    </div>
+
+    
+      <p class="post-lede">volatile强制线程从主内存读写，并借助锁指令和MESI协议保证可见性，但不保证原子性；自增可用原子类CAS保护，它还能通过内存屏障禁止指令重排序。</p>
+    
+
+    
+    <ul class="tag-list">
+      
+        <li><a class="chip" href="/tags/volatile/">#volatile</a></li>
+      
+        <li><a class="chip" href="/tags/%E5%8F%AF%E8%A7%81%E6%80%A7/">#可见性</a></li>
+      
+        <li><a class="chip" href="/tags/%E5%8E%9F%E5%AD%90%E6%80%A7/">#原子性</a></li>
+      
+    </ul>
+    
+  </header>
+
+  <div class="container post-layout">
+    <div class="post-main">
+      <div class="prose" id="post-content"><p>在java的内存模型中，每个线程都要将主内存中的变量复制到线程的工作内存中，在线程操作完成后将工作内存中的变量写会到主内存中。如果一个变脸被复制到线程的工作空间中，在线程工作空间中的修改，如果不能及时写回主内存中，那么其他线程是无法获取大这个变量已被修改的状态。</p>
+<p><img src="http://imghub.full-stacker.com/qijunImgs/TOIMG546e20822034131N.png" alt="java内存模型"  loading="lazy" decoding="async"></p>
+<p>java引入volatile关键字来实现指令在读取变量时，必须去读主内存中的变量，而不将变量复制到线程的工作空间中，所以线程状态在各个线程间都是可见的，即volatile关键字保证了变量在各线程间的可见性。</p>
+<p>但volatile关键字并不保证原子性，比如有A、B两个线程同时修改一个被volatile修饰的变量，线程A对变量的修改可能会被线程B修改的值覆盖掉。比如这两个线程同时执行</p>
+<blockquote>a++</blockquote>
+<p>线程A，B同时读取到变量的值为1，然后各自执行累加，累加完成写回主内存，事实上这个变量被执行了两次自增操作值应该为3，但由于volatile不保证原子性，这两个线程的写操作并没有先后顺序，所以在各自执行完自增后将各自的结果写回主内存，主内存中的值为2.</p>
+<p>为了保证原子性可以使用juc包中的atomic类，atomic类采用cas方式保证原子性</p>
+<h4>1. volatile是如何保证内存可见性的</h4>
+<p>lock前缀命令+MESI缓存一致性协议
+jvm在执行volatile修饰的变量写操作时，会向CPU发送一条lock前缀的指令，cpu在接收到指令完成对变量写操作后，会强制将变量写回的到主内存，又由于缓存一致性协议，其他用到该变量的线程会嗅探该变量在主内存中的变化，如果嗅探到变量已改变就会重新读取主内存中的变量值</p>
+<h4>2. volatile是如何禁止指令重排序的。</h4>
+<p>volatile是利用内存屏障禁止指令重排的
+例如 loadload storestore等</p></div>
+
+      <footer class="post-footer">
+        
+        <p class="post-actions">
+          <a class="btn-ghost" href="/2019/05/02/volatile%E6%98%AF%E5%A6%82%E4%BD%95%E4%BF%9D%E8%AF%81%E5%86%85%E5%AD%98%E5%8F%AF%E8%A7%81%E6%80%A7%E7%9A%84-1/index.md" download="volatile是如何保证内存可见性的.md">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>
+            下载 Markdown
+          </a>
+        </p>
+        
+
+        
+        
+        <nav class="related-posts" aria-label="相关文章">
+          <h2 class="related-title">相关文章</h2>
+          <ul>
+            
+              <li><a href="/2019/05/02/%E6%8C%87%E4%BB%A4%E9%87%8D%E6%8E%92%E9%80%A0%E6%88%90%E5%8F%8C%E9%87%8D%E6%A3%80%E9%AA%8C%E6%96%B9%E5%BC%8F%E7%9A%84%E5%8D%95%E4%BE%8B%E6%A8%A1%E5%9E%8B%E7%BA%BF%E7%A8%8B%E4%B8%8D%E5%AE%89%E5%85%A8%E9%97%AE%E9%A2%98-1/">指令重排造成双重检验方式的单例模型线程不安全问题</a></li>
+            
+              <li><a href="/2017/03/16/volatile%E5%85%B3%E9%94%AE%E5%AD%97%20Atomic%E7%B1%BB%E7%9A%84%E4%BD%BF%E7%94%A8%E7%A4%BA%E4%BE%8B-1/">volatile关键字 Atomic类的使用示例</a></li>
+            
+          </ul>
+        </nav>
+        
+
+        
+        <nav class="post-nav" aria-label="上下篇">
+          
+            <a class="post-nav-item prev" href="/2019/05/18/%E7%BA%BF%E7%A8%8B%E6%B1%A0%E7%9B%B8%E5%85%B3%E7%9F%A5%E8%AF%86%E7%82%B9-1/" rel="prev">
+              <span class="label">← 上一篇</span><span class="name">线程池相关知识点</span>
+            </a>
+          
+          
+            <a class="post-nav-item next" href="/2019/05/02/%E6%8C%87%E4%BB%A4%E9%87%8D%E6%8E%92%E9%80%A0%E6%88%90%E5%8F%8C%E9%87%8D%E6%A3%80%E9%AA%8C%E6%96%B9%E5%BC%8F%E7%9A%84%E5%8D%95%E4%BE%8B%E6%A8%A1%E5%9E%8B%E7%BA%BF%E7%A8%8B%E4%B8%8D%E5%AE%89%E5%85%A8%E9%97%AE%E9%A2%98-1/" rel="next">
+              <span class="label">下一篇 →</span><span class="name">指令重排造成双重检验方式的单例模型线程不安全问题</span>
+            </a>
+          
+        </nav>
+        
+
+        
+<section class="comments" id="comments" aria-label="评论">
+  <h2 class="comments-title">评论</h2>
+  <div id="utterances-host" class="utterances-host">
+    <noscript>启用 JavaScript 后才能查看评论。</noscript>
+  </div>
+</section>
+
+
+      </footer>
+    </div>
+
+    
+  </div>
+</article>
+
+  </main>
+  <footer class="site-footer">
+  <div class="container footer-inner">
+    <p>
+      © 2016 – 2026
+      骐骏
+      
+    </p>
+    <p class="footer-links">
+      <a href="/atom.xml">RSS</a>
+      <a href="/sitemap.xml">站点地图</a>
+      <a href="/llms.txt">llms.txt</a>
+      <span class="dot">·</span>
+      <span>Powered by <a href="https://hexo.io" target="_blank" rel="noopener">Hexo</a></span>
+    </p>
+    
+    <p class="footer-stats">
+      <span id="busuanzi_container_site_pv" style="display:none">总访问 <span id="busuanzi_value_site_pv"></span> 次</span>
+      <span id="busuanzi_container_site_uv" style="display:none">访客 <span id="busuanzi_value_site_uv"></span> 人</span>
+    </p>
+    
+  </div>
+</footer>
+
+<button class="to-top" id="to-top" type="button" aria-label="回到顶部" hidden>
+  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 14 6-6 6 6"/></svg>
+</button>
+
+<div class="search" id="search" role="dialog" aria-modal="true" aria-label="站内搜索" hidden>
+  <div class="search-backdrop" data-close></div>
+  <div class="search-panel">
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="search-input" type="search" placeholder="搜索文章标题和正文…" autocomplete="off" spellcheck="false" aria-label="搜索关键词">
+      <kbd>Esc</kbd>
+    </div>
+    <div class="search-status" id="search-status" aria-live="polite"></div>
+    <ul class="search-results" id="search-results"></ul>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox" hidden><img alt=""></div>
+
+
+<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+
+
+  <script src="/js/main.js?v=my9sgmiw" defer></script>
+</body>
+</html>

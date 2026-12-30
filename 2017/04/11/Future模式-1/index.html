@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Future模式 | 骐骏的博客</title>
+<meta name="description" content="Future模式，如字面意思，就是要在将来的某个时刻获取到结果，有点类似于ES6中的Promise。 一个简单的栗子： 定义一个数据接口： package com.fullstacker.study.designpattern.future; public interface Data { Stri">
+<meta name="author" content="骐骏">
+
+<meta name="google-site-verification" content="l9PeDT2yGZvmri323P6l3gfVlPlCEqwLaGb5OdyE2WI">
+
+
+<meta name="msvalidate.01" content="34E0689AD344D914C2452BF6DF21D2C3">
+
+
+<meta name="baidu-site-verification" content="codeva-5ZxEYrkE4x">
+
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0a09" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://blog.full-stacker.com/2017/04/11/Future%E6%A8%A1%E5%BC%8F-1/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="骐骏的博客">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="Future模式">
+<meta property="og:description" content="Future模式，如字面意思，就是要在将来的某个时刻获取到结果，有点类似于ES6中的Promise。 一个简单的栗子： 定义一个数据接口： package com.fullstacker.study.designpattern.future; public interface Data { Stri">
+<meta property="og:url" content="https://blog.full-stacker.com/2017/04/11/Future%E6%A8%A1%E5%BC%8F-1/">
+<meta property="og:image" content="https://blog.full-stacker.com/images/avatar.jpg">
+
+<meta property="article:published_time" content="2017-04-11T15:39:13.000Z">
+<meta property="article:modified_time" content="2017-04-27T17:54:24.000Z">
+<meta property="article:author" content="骐骏">
+
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Future模式">
+<meta name="twitter:description" content="Future模式，如字面意思，就是要在将来的某个时刻获取到结果，有点类似于ES6中的Promise。 一个简单的栗子： 定义一个数据接口： package com.fullstacker.study.designpattern.future; public interface Data { Stri">
+<meta name="twitter:image" content="https://blog.full-stacker.com/images/avatar.jpg">
+
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Future模式","description":"Future模式，如字面意思，就是要在将来的某个时刻获取到结果，有点类似于ES6中的Promise。 一个简单的栗子： 定义一个数据接口： package com.fullstacker.study.designpattern.future; public interface Data { Stri","datePublished":"2017-04-11T15:39:13.000Z","dateModified":"2017-04-27T17:54:24.000Z","author":{"@type":"Person","name":"骐骏","url":"https://blog.full-stacker.com"},"publisher":{"@type":"Person","name":"骐骏","url":"https://blog.full-stacker.com"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://blog.full-stacker.com/2017/04/11/Future%E6%A8%A1%E5%BC%8F-1/"},"url":"https://blog.full-stacker.com/2017/04/11/Future%E6%A8%A1%E5%BC%8F-1/","image":"https://blog.full-stacker.com/images/avatar.jpg","inLanguage":"zh-CN","keywords":"设计模式, future"}</script>
+
+
+<link rel="icon" href="/favicon.ico">
+<link rel="alternate" type="application/atom+xml" title="骐骏的博客" href="/atom.xml">
+<link rel="alternate" type="text/markdown" title="llms.txt" href="/llms.txt">
+
+
+<script>(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.dataset.theme=t}catch(e){}})()</script>
+
+
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-webfont@1.7.0/style.css" media="print" onload="this.media='all'">
+
+<link rel="stylesheet" href="/css/main.css?v=my9sgmj3">
+
+
+<style>:root{--font-heading:"LXGW WenKai Screen",var(--font-heading-fallback)}</style>
+
+<script>window.__QJ={"root":"/","search":"/search.xml","utterances":{"repo":"iqijun/iqijun.github.io","issueTerm":"pathname"}}</script>
+
+<script>
+(function () {
+  if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') return;
+  
+  var googleId = "GTM-WWGNZB77";
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+  window.gtag('js', new Date());
+  var ga = document.createElement('script');
+  ga.async = true;
+  
+  ga.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(googleId);
+  
+  document.head.appendChild(ga);
+  
+  
+  var baiduId = "512e75c4fc0966bc5bcd6fe659edc316";
+  window._hmt = window._hmt || [];
+  var hm = document.createElement('script');
+  hm.async = true;
+  hm.src = 'https://hm.baidu.com/hm.js?' + encodeURIComponent(baiduId);
+  document.head.appendChild(hm);
+  
+})();
+</script>
+
+
+<meta name="generator" content="Hexo 8.1.1"></head>
+<body class="is-post">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header" id="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="骐骏的博客">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">骐骏的博客</span>
+    </a>
+
+    <nav class="nav" id="nav" aria-label="主导航">
+      
+        <a class="nav-link" href="/">首页</a>
+      
+        <a class="nav-link" href="/archives/">归档</a>
+      
+        <a class="nav-link" href="/categories/">分类</a>
+      
+        <a class="nav-link" href="/tags/">标签</a>
+      
+        <a class="nav-link" href="/about/">关于</a>
+      
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn" id="search-open" type="button" aria-label="搜索（按 / 键）" title="搜索（/）">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </button>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="切换深色模式" title="切换深色模式">
+        <svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="菜单" aria-expanded="false" aria-controls="nav">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+</header>
+
+  <main id="main" class="site-main">
+    
+<article class="post">
+  <header class="container post-header">
+    
+    <h1 class="post-title">Future模式</h1>
+
+    <div class="post-meta">
+      <time datetime="2017-04-11T15:39:13.000Z">2017-04-11</time>
+      
+        <span class="dot">·</span><span>更新于 <time datetime="2017-04-27T17:54:24.000Z">2017-04-27</time></span>
+      
+      <span class="dot">·</span><span>3457 字</span>
+      <span class="dot">·</span><span>9 分钟阅读</span>
+      
+        <span class="dot">·</span><span id="busuanzi_container_page_pv" style="display:none">阅读 <span id="busuanzi_value_page_pv"></span></span>
+      
+    </div>
+
+    
+
+    
+    <ul class="tag-list">
+      
+        <li><a class="chip" href="/tags/%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F/">#设计模式</a></li>
+      
+        <li><a class="chip" href="/tags/future/">#future</a></li>
+      
+    </ul>
+    
+  </header>
+
+  <div class="container post-layout">
+    <div class="post-main">
+      <div class="prose" id="post-content"><blockquote>
+  Future模式，如字面意思，就是要在将来的某个时刻获取到结果，有点类似于ES6中的Promise。
+</blockquote>
+
+<p>一个简单的栗子：</p>
+<p>定义一个数据接口：</p>
+<pre><code>package com.fullstacker.study.designpattern.future;
+
+public interface Data {
+
+    String getRequest();
+
+}
+
+</code></pre>
+
+<p>真实的数据加载类：</p>
+<pre><code>package com.fullstacker.study.designpattern.future;
+
+public class RealData implements Data{
+
+    private String result ;
+
+    public RealData (String queryStr){
+        System.out.println("根据\"" + queryStr + "\"进行查询，这是一个很耗时的操作..");
+        try {
+            Thread.sleep(5000);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+        System.out.println("耗时五秒,操作完毕，获取结果");
+        result = "查询结果";
+    }
+
+    @Override
+    public String getRequest() {
+        return result;
+    }
+
+}
+</code></pre>
+
+<p>FutureData用于程序中使用“加载数据”，实现Future效果：</p>
+<pre><code>package com.fullstacker.study.designpattern.future;
+
+
+public class FutureData implements Data{
+
+    private RealData realData ;
+
+    private boolean isReady = false;
+
+    public synchronized void setRealData(RealData realData) {
+        //如果已经装载完毕了，就直接返回
+        if(isReady){
+            return;
+        }
+        //如果没装载，进行装载真实对象
+        this.realData = realData;
+        isReady = true;
+        //进行通知
+        notify();
+    }
+
+    @Override
+    public synchronized String getRequest() {
+        //如果没装载好 程序就一直处于阻塞状态
+        while(!isReady){
+            try {
+                wait();
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+        }
+        //装载好直接获取数据即可
+        return this.realData.getRequest();
+    }
+
+
+}
+
+</code></pre>
+
+<p>查询FutureData</p>
+<pre><code>package com.fullstacker.study.designpattern.future;
+
+public class FutureClient {
+
+    public Data request(final String queryStr){
+        //1 我想要一个代理对象（Data接口的实现类）先返回给发送请求的客户端，告诉他请求已经接收到，可以做其他的事情
+        final FutureData futureData = new FutureData();
+        //2 启动一个新的线程，去加载真实的数据，传递给这个代理对象
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                //3 这个新的线程可以去慢慢的加载真实对象，然后传递给代理对象
+                RealData realData = new RealData(queryStr);
+                futureData.setRealData(realData);
+            }
+        }).start();
+
+        return futureData;
+    }
+
+}
+
+</code></pre>
+
+<p>使用演示：</p>
+<pre><code>package com.fullstacker.study.designpattern.future;
+
+public class Main {
+
+    public static void main(String[] args) throws InterruptedException {
+
+        FutureClient fc = new FutureClient();
+        Data data = fc.request("这是一个参数");
+        System.out.println("请求发送成功!");
+        System.out.println("做其他的事情...");
+        String result = data.getRequest();  
+        System.out.println(result);
+
+    }
+}
+
+</code></pre>
+
+<p>运行main方法,打印结果</p>
+<pre><code>请求发送成功!
+做其他的事情...
+根据"这是一个参数"进行查询，这是一个很耗时的操作..
+耗时五秒,操作完毕，获取结果
+查询结果
+</code></pre>
+
+<p>调用FutureClient的request()方法，返回一个futureData实例，但是该实例并未加载真实的数据realData，而是通过子线程异步对realData赋值。main方法中当执行String result &#x3D; data.getRequest();  时由于还未得到真正的realData所以会一直等到数据真正加载完才能执行下面的打印。</p>
+<p>jdk中有现成的Future模式接口FutureTask，使用示例如下：</p>
+<pre><code>import java.util.concurrent.Callable;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+import java.util.concurrent.FutureTask;
+
+public class UseFuture implements Callable&lt;String&gt;{
+    private String para;
+
+    public UseFuture(String para){
+        this.para = para;
+    }
+
+    /**
+     * 这里是真实的业务逻辑，其执行可能很慢
+     */
+    @Override
+    public String call() throws Exception {
+        //模拟执行耗时
+        System.out.println("线程名："+ Thread.currentThread().getName());
+        Thread.sleep(5000);
+        String result = this.para + "处理完成";
+        return result;
+    }
+
+    //主控制函数
+    public static void main(String[] args) throws Exception {
+        String queryStr = "query";
+        //构造FutureTask，并且传入需要真正进行业务逻辑处理的类,该类一定是实现了Callable接口的类
+        FutureTask&lt;String&gt; future = new FutureTask&lt;String&gt;(new UseFuture(queryStr));
+
+        FutureTask&lt;String&gt; future2 = new FutureTask&lt;String&gt;(new UseFuture("task2222"));
+        //创建一个固定线程的线程池且线程数为1,
+        ExecutorService executor = Executors.newFixedThreadPool(2);
+        //这里提交任务future,则开启线程执行RealData的call()方法执行
+        //submit和execute的区别： 第一点是submit可以传入实现Callable接口的实例对象， 第二点是submit方法有返回值
+
+        Future f1 = executor.submit(future);        //单独启动一个线程去执行的
+        Future f2 = executor.submit(future2);
+        System.out.println("请求完毕");
+
+        try {
+            //这里可以做额外的数据操作，也就是主程序执行其他业务逻辑
+            System.out.println("处理实际的业务逻辑...");
+            Thread.sleep(1000);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        //调用获取数据方法,如果call()方法没有执行完成,则依然会进行等待
+        System.out.println("数据：" + future.get());
+        System.out.println("数据：" + future2.get());
+
+        executor.shutdown();
+    }
+
+}
+
+</code></pre></div>
+
+      <footer class="post-footer">
+        
+        <p class="post-actions">
+          <a class="btn-ghost" href="/2017/04/11/Future%E6%A8%A1%E5%BC%8F-1/index.md" download="Future模式.md">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>
+            下载 Markdown
+          </a>
+        </p>
+        
+
+        
+        
+        <nav class="related-posts" aria-label="相关文章">
+          <h2 class="related-title">相关文章</h2>
+          <ul>
+            
+              <li><a href="/2017/04/27/%E7%94%9F%E4%BA%A7%E8%80%85%E6%B6%88%E8%B4%B9%E8%80%85%E6%A8%A1%E5%BC%8F-1/">生产者消费者模式</a></li>
+            
+              <li><a href="/2017/04/19/Master-worker%E6%A8%A1%E5%BC%8F-1/">Master-worker模式</a></li>
+            
+              <li><a href="/2017/03/27/%E5%8D%95%E4%BE%8B%E6%A8%A1%E5%BC%8F%E7%9A%84%E4%B8%89%E7%A7%8D%E5%AE%9E%E7%8E%B0%E6%96%B9%E5%BC%8F-1/">单例模式的三种实现方式</a></li>
+            
+          </ul>
+        </nav>
+        
+
+        
+        <nav class="post-nav" aria-label="上下篇">
+          
+            <a class="post-nav-item prev" href="/2017/04/19/Master-worker%E6%A8%A1%E5%BC%8F-1/" rel="prev">
+              <span class="label">← 上一篇</span><span class="name">Master-worker模式</span>
+            </a>
+          
+          
+            <a class="post-nav-item next" href="/2017/03/31/%E4%B9%A6%E5%8D%95-2017-1/" rel="next">
+              <span class="label">下一篇 →</span><span class="name">书单-2017</span>
+            </a>
+          
+        </nav>
+        
+
+        
+<section class="comments" id="comments" aria-label="评论">
+  <h2 class="comments-title">评论</h2>
+  <div id="utterances-host" class="utterances-host">
+    <noscript>启用 JavaScript 后才能查看评论。</noscript>
+  </div>
+</section>
+
+
+      </footer>
+    </div>
+
+    
+  </div>
+</article>
+
+  </main>
+  <footer class="site-footer">
+  <div class="container footer-inner">
+    <p>
+      © 2016 – 2026
+      骐骏
+      
+    </p>
+    <p class="footer-links">
+      <a href="/atom.xml">RSS</a>
+      <a href="/sitemap.xml">站点地图</a>
+      <a href="/llms.txt">llms.txt</a>
+      <span class="dot">·</span>
+      <span>Powered by <a href="https://hexo.io" target="_blank" rel="noopener">Hexo</a></span>
+    </p>
+    
+    <p class="footer-stats">
+      <span id="busuanzi_container_site_pv" style="display:none">总访问 <span id="busuanzi_value_site_pv"></span> 次</span>
+      <span id="busuanzi_container_site_uv" style="display:none">访客 <span id="busuanzi_value_site_uv"></span> 人</span>
+    </p>
+    
+  </div>
+</footer>
+
+<button class="to-top" id="to-top" type="button" aria-label="回到顶部" hidden>
+  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 14 6-6 6 6"/></svg>
+</button>
+
+<div class="search" id="search" role="dialog" aria-modal="true" aria-label="站内搜索" hidden>
+  <div class="search-backdrop" data-close></div>
+  <div class="search-panel">
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="search-input" type="search" placeholder="搜索文章标题和正文…" autocomplete="off" spellcheck="false" aria-label="搜索关键词">
+      <kbd>Esc</kbd>
+    </div>
+    <div class="search-status" id="search-status" aria-live="polite"></div>
+    <ul class="search-results" id="search-results"></ul>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox" hidden><img alt=""></div>
+
+
+<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+
+
+  <script src="/js/main.js?v=my9sgmj3" defer></script>
+</body>
+</html>

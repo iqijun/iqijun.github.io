@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>python快速学习 | 骐骏的博客</title>
+<meta name="description" content="内容梳理Python基础语法、私有变量与方法访问、模块导入和包结构，并介绍虚拟环境、异常处理、with上下文管理、数据库连接与ORM框架，以及相关第三方库用法，适合快速回顾常见开发知识点。">
+<meta name="author" content="骐骏">
+
+<meta name="google-site-verification" content="l9PeDT2yGZvmri323P6l3gfVlPlCEqwLaGb5OdyE2WI">
+
+
+<meta name="msvalidate.01" content="34E0689AD344D914C2452BF6DF21D2C3">
+
+
+<meta name="baidu-site-verification" content="codeva-5ZxEYrkE4x">
+
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0a09" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://blog.full-stacker.com/2017/10/26/python%E5%BF%AB%E9%80%9F%E5%AD%A6%E4%B9%A0-1/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="骐骏的博客">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="python快速学习">
+<meta property="og:description" content="内容梳理Python基础语法、私有变量与方法访问、模块导入和包结构，并介绍虚拟环境、异常处理、with上下文管理、数据库连接与ORM框架，以及相关第三方库用法，适合快速回顾常见开发知识点。">
+<meta property="og:url" content="https://blog.full-stacker.com/2017/10/26/python%E5%BF%AB%E9%80%9F%E5%AD%A6%E4%B9%A0-1/">
+<meta property="og:image" content="https://blog.full-stacker.com/images/avatar.jpg">
+
+<meta property="article:published_time" content="2017-10-26T22:39:06.000Z">
+<meta property="article:modified_time" content="2017-10-26T22:39:06.000Z">
+<meta property="article:author" content="骐骏">
+
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="python快速学习">
+<meta name="twitter:description" content="内容梳理Python基础语法、私有变量与方法访问、模块导入和包结构，并介绍虚拟环境、异常处理、with上下文管理、数据库连接与ORM框架，以及相关第三方库用法，适合快速回顾常见开发知识点。">
+<meta name="twitter:image" content="https://blog.full-stacker.com/images/avatar.jpg">
+
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"python快速学习","description":"内容梳理Python基础语法、私有变量与方法访问、模块导入和包结构，并介绍虚拟环境、异常处理、with上下文管理、数据库连接与ORM框架，以及相关第三方库用法，适合快速回顾常见开发知识点。","datePublished":"2017-10-26T22:39:06.000Z","dateModified":"2017-10-26T22:39:06.000Z","author":{"@type":"Person","name":"骐骏","url":"https://blog.full-stacker.com"},"publisher":{"@type":"Person","name":"骐骏","url":"https://blog.full-stacker.com"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://blog.full-stacker.com/2017/10/26/python%E5%BF%AB%E9%80%9F%E5%AD%A6%E4%B9%A0-1/"},"url":"https://blog.full-stacker.com/2017/10/26/python%E5%BF%AB%E9%80%9F%E5%AD%A6%E4%B9%A0-1/","image":"https://blog.full-stacker.com/images/avatar.jpg","inLanguage":"zh-CN","keywords":"python"}</script>
+
+
+<link rel="icon" href="/favicon.ico">
+<link rel="alternate" type="application/atom+xml" title="骐骏的博客" href="/atom.xml">
+<link rel="alternate" type="text/markdown" title="llms.txt" href="/llms.txt">
+
+
+<script>(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.dataset.theme=t}catch(e){}})()</script>
+
+
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-webfont@1.7.0/style.css" media="print" onload="this.media='all'">
+
+<link rel="stylesheet" href="/css/main.css?v=my9sgmj0">
+
+
+<style>:root{--font-heading:"LXGW WenKai Screen",var(--font-heading-fallback)}</style>
+
+<script>window.__QJ={"root":"/","search":"/search.xml","utterances":{"repo":"iqijun/iqijun.github.io","issueTerm":"pathname"}}</script>
+
+<script>
+(function () {
+  if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') return;
+  
+  var googleId = "GTM-WWGNZB77";
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+  window.gtag('js', new Date());
+  var ga = document.createElement('script');
+  ga.async = true;
+  
+  ga.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(googleId);
+  
+  document.head.appendChild(ga);
+  
+  
+  var baiduId = "512e75c4fc0966bc5bcd6fe659edc316";
+  window._hmt = window._hmt || [];
+  var hm = document.createElement('script');
+  hm.async = true;
+  hm.src = 'https://hm.baidu.com/hm.js?' + encodeURIComponent(baiduId);
+  document.head.appendChild(hm);
+  
+})();
+</script>
+
+
+<meta name="generator" content="Hexo 8.1.1"></head>
+<body class="is-post">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header" id="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="骐骏的博客">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">骐骏的博客</span>
+    </a>
+
+    <nav class="nav" id="nav" aria-label="主导航">
+      
+        <a class="nav-link" href="/">首页</a>
+      
+        <a class="nav-link" href="/archives/">归档</a>
+      
+        <a class="nav-link" href="/categories/">分类</a>
+      
+        <a class="nav-link" href="/tags/">标签</a>
+      
+        <a class="nav-link" href="/about/">关于</a>
+      
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn" id="search-open" type="button" aria-label="搜索（按 / 键）" title="搜索（/）">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </button>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="切换深色模式" title="切换深色模式">
+        <svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="菜单" aria-expanded="false" aria-controls="nav">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+</header>
+
+  <main id="main" class="site-main">
+    
+<article class="post">
+  <header class="container post-header">
+    
+    <h1 class="post-title">python快速学习</h1>
+
+    <div class="post-meta">
+      <time datetime="2017-10-26T22:39:06.000Z">2017-10-26</time>
+      
+      <span class="dot">·</span><span>3655 字</span>
+      <span class="dot">·</span><span>10 分钟阅读</span>
+      
+        <span class="dot">·</span><span id="busuanzi_container_page_pv" style="display:none">阅读 <span id="busuanzi_value_page_pv"></span></span>
+      
+    </div>
+
+    
+      <p class="post-lede">内容梳理Python基础语法、私有变量与方法访问、模块导入和包结构，并介绍虚拟环境、异常处理、with上下文管理、数据库连接与ORM框架，以及相关第三方库用法，适合快速回顾常见开发知识点。</p>
+    
+
+    
+    <ul class="tag-list">
+      
+        <li><a class="chip" href="/tags/python/">#python</a></li>
+      
+    </ul>
+    
+  </header>
+
+  <div class="container post-layout">
+    <div class="post-main">
+      <div class="prose" id="post-content"><ol>
+<li>id()查看变量的“内存地址”（id）
+
+<ol>
+<li>如果是不可变类型如数字，字符串只要是值相等则id()返回值相等</li>
+</ol></li>
+<li>私有变量：在变量名前面加“__”(两个横杠)表示class的私有变量，私有变量不能直接访问但可以使用特殊方式获取到，见示例：</li>
+</ol>
+
+<pre><code><br />#定义一个class
+
+class Demo:
+    #定义一个私有变量
+    __sex = "男"
+    #类似于构造函数
+    def __init__(self):
+        self.name = "cruise";
+    #定义私有方法
+    def __getInfo(self):
+        print("name:"+self.name+";地址：")
+    #定义静态函数
+    @staticmethod
+    def staticMethod():
+        print("this is a static method")
+
+demo = Demo()
+#调用私有方法
+demo._Demo__getInfo();
+Demo.staticMethod();
+#使用id函数查看变量的唯一值
+print(id(demo))
+#调用私有属性
+print(demo._Demo__sex)
+
+</code></pre>
+
+<ol>
+<li>pass空语句占位符：比如只定义一个空的class名称，不定义类的内容，就需要使用pass进行占位,如</li>
+</ol>
+
+<pre><code>class Demo:
+    pass
+</code></pre>
+
+<p>4.模块导入import 和 from…import</p>
+<pre><code>import xxx模块
+
+</code></pre>
+
+<p>在调用xxx模块中的函数、属性时需要使用 xxx.属性，xxx.方法，这种方式导入的是整个模块可以使用locals()查看</p>
+<pre><code>from xxx模块 import 属性/函数
+</code></pre>
+
+<p>这种方式导入的只是xxx模块中特定的属性&#x2F;函数，可以直接使用这些属性&#x2F;函数；这种方式导入的是模块中特定属性、函数；可以使用locals()查看</p>
+<ol>
+<li>sys.path</li>
+</ol>
+
+<pre><code>import sys
+print(sys.path)
+# 输出内容为当前的环境变量 ['D:\\python_workspace', 'D:\\python_workspace', 'D:\\python3.5\\python35.zip', 'D:\\python3.5\\DLLs', 'D:\\python3.5\\lib', 'D:\\python3.5', 'D:\\python3.5\\lib\\site-packages']
+</code></pre>
+
+<p>当要导入的模块和当前模块不在同一路径下时，可以向sys.path中添加要导入模块的路径</p>
+<pre><code>path = sys.path;
+path.append("要导入模块的路径");
+
+</code></pre>
+
+<p>6.包</p>
+<pre><code>1. python中创建包时需要同时在目录下创建一个__init__.py文件才会将目录识别为包；
+2. 在__init__.py中创建__all__变量，向__all__中添加需要向外提供的模块；同理可以在普通模块文件中添加__all__指定需要向外提供的属性/函数;__all__ 的作用类似于ES6 export的作用
+</code></pre>
+
+<ol start="7">
+<li>虚拟环境（venv）</li>
+</ol>
+<pre><code>不同的项目需要使用不同的运行环境，比如就如同nodeJs的npm安装的依赖不能够都安装的母体环境中一样，创建一个新的venv就是创建一个新的运行环境
+</code></pre>
+
+<pre><code>    python -m venv xingguishuai #创建一个新的运行环境
+    #进入到运行环境的Script目录下激化该运行环境
+    cd D:\test\python_venv\xingguishuai\Scripts
+
+    activate.bat
+    #在该运行环境下安装beautiful soup
+    python -m pip install beautifulsoup4
+
+</code></pre>
+
+<p>创建好虚拟环境后，可以在pycharm中选择该运行环境，</p>
+<ol>
+<li>python的异常</li>
+</ol>
+
+<pre><code>try:
+    xxxx
+except:
+    print("异常信息")
+finally:
+    print("必定执行")
+</code></pre>
+
+<ol>
+<li>with...as.. 使处理异常更加方便</li>
+</ol>
+
+<pre><code><br /># -*- coding: utf-8 -*-
+class fileLoader:
+    def __init__(self,path):
+        print("init")
+        self.path = path;
+    def __enter__(self):
+        print("enter")
+        self.file = open(self.path,"r");
+        return  self
+    def __exit__(self, exc_type, exc_val, exc_tb):
+        print("exit")
+        print(str(exc_type)+"::::::"+str(exc_val)+":::::"+str(exc_tb))
+        # return True
+
+    def showContext(self):
+        print(self.file.read())
+
+# with fileLoader("./test.txt") as fr:
+#     fr.showContext()
+
+with fileLoader("./classExample.py") as fr:
+    fr.showContext()
+</code></pre>
+
+<p>使用with语句是执行顺序是init,enter,exit，如果程序在执行enter方法是出错，则错误的类型、示例、堆栈信息都会传到exit方法中（见exit方法参数）；如果exit方法最后返回True，则错误信息不会抛出；如果程序执行过程中没有抛出错误则exit方法中收到的异常对象为None</p>
+<p><a href="https://docs.python.org/3/reference/compound_stmts.html#the-with-statement">with语句官方文档</a></p>
+<ol>
+<li>与数据库交互 pymysql
+
+<ol>
+<li>导入pymysql</li>
+<li>定义config</li>
+</ol>
+
+<pre><code>       import  pymysql
+dbconfig = {"host": "localhost", "port": 3306, "user": "root", "password": "", "db": "yii", "charset": 'utf8',
+            "cursorclass": pymysql.cursors.DictCursor，} 
+    //如果想获得dict类型结果则此处cursorclass需指定为 pymysql.cursors.DictCursor，也可以在程序中使用Cursor的构造函数直接创建相应的对象如： with DictCursor(connection) as cursor:
+</code></pre>
+
+<ol>
+<li>简单示例</li>
+</ol>
+
+<pre><code>import pymysql
+from config.config import  dbconfig
+from pymysql.cursors import Cursor,SSCursor,DictCursor
+
+connection = pymysql.connect(**dbconfig)
+cursor = Cursor(connection)
+
+# 执行sql语句
+try:
+    with DictCursor(connection) as cursor:
+        # 执行sql语句，进行查询
+        sql = 'SELECT nav_id,nav_text from navbar where nav_id = 1'
+        cursor.execute(sql)
+        # 获取查询结果
+        result = cursor.fetchone()
+        print(result)
+    # 没有设置默认自动提交，需要主动提交，以保存所执行的语句
+    connection.commit()
+
+finally:
+    connection.close();
+
+</code></pre>
+
+<ol>
+<li>cursor和ssCursor的区别
+
+<ol>
+<li>cursor带有buffer，当执行 cursor.execute(sql)，会将结果缓存，即使此时执行 先connection.close();然后执行cursor.fetchone()，也会返回结果</li>
+<li>ssCursor是没有缓存的</li>
+</ol></li>
+</ol></li>
+<li>ORM框架  SQLAlchemy
+
+<ol>
+<li>安装，进入虚拟环境 python -m pip install SQLAlchemy</li>
+<li>自动生成model（代码生成）
+<code>#安装sqlacodegen
+pip install sqlacodegen
+#生成代码
+sqlacodegen mysql+pyMysql://user:passwor@192.168.6.120:3306/database</code></li>
+</ol></li>
+<li>自动探测网页编码方式
+
+<p><a href="https://github.com/chardet/chardet">https://github.com/chardet/chardet</a><br>安装（进入虚拟环境）<br>python36 -m pip install chardet</p>
+<p>基本使用 （这是官方代码）</p>
+<pre><code>import urllib
+rawdata = urllib.urlopen('http://yahoo.co.jp/').read()
+ import chardet
+chardet.detect(rawdata)
+{'encoding': 'EUC-JP', 'confidence': 0.99}
+</code></pre></li>
+<li>python 执行js代码
+
+<ol>
+<li>python36 -m pip install PyExecJS</li>
+<li>简单示例：</li>
+</ol>
+
+<pre><code>import execjs
+js=execjs.get();
+result=js.eval("1+2")
+print(result)
+插入一些函数的获取
+ctx=js.compile("""var db='123';
+  let getDB=()=&gt;db;  //这里是箭头函数
+
+""")
+print(ctx.call('getDB'))
+
+</code></pre>
+
+<ol>
+<li>官方网站
+
+<p>https://pypi.python.org/pypi/PyExecJS/</p></li>
+</ol>
+
+<p>github地址 https://github.com/doloopwhile/PyExecJS</p></li>
+</ol></div>
+
+      <footer class="post-footer">
+        
+        <p class="post-actions">
+          <a class="btn-ghost" href="/2017/10/26/python%E5%BF%AB%E9%80%9F%E5%AD%A6%E4%B9%A0-1/index.md" download="python快速学习.md">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>
+            下载 Markdown
+          </a>
+        </p>
+        
+
+        
+        
+        <nav class="related-posts" aria-label="相关文章">
+          <h2 class="related-title">相关文章</h2>
+          <ul>
+            
+              <li><a href="/2017/11/05/pip%E9%95%9C%E5%83%8F%E9%97%AE%E9%A2%98-1/">pip镜像问题</a></li>
+            
+              <li><a href="/2016/05/18/python%E7%AC%94%E8%AE%B0-1/">python笔记</a></li>
+            
+          </ul>
+        </nav>
+        
+
+        
+        <nav class="post-nav" aria-label="上下篇">
+          
+            <a class="post-nav-item prev" href="/2017/10/31/%E5%8A%9B%E5%93%A5%E4%B8%83%E6%AD%A5%E5%AE%9A%E6%8A%95%E7%AD%96%E7%95%A5-1/" rel="prev">
+              <span class="label">← 上一篇</span><span class="name">力哥七步定投策略</span>
+            </a>
+          
+          
+            <a class="post-nav-item next" href="/2017/10/08/%E5%9F%BA%E9%87%91%E5%AE%9A%E6%8A%95-1/" rel="next">
+              <span class="label">下一篇 →</span><span class="name">基金定投</span>
+            </a>
+          
+        </nav>
+        
+
+        
+<section class="comments" id="comments" aria-label="评论">
+  <h2 class="comments-title">评论</h2>
+  <div id="utterances-host" class="utterances-host">
+    <noscript>启用 JavaScript 后才能查看评论。</noscript>
+  </div>
+</section>
+
+
+      </footer>
+    </div>
+
+    
+  </div>
+</article>
+
+  </main>
+  <footer class="site-footer">
+  <div class="container footer-inner">
+    <p>
+      © 2016 – 2026
+      骐骏
+      
+    </p>
+    <p class="footer-links">
+      <a href="/atom.xml">RSS</a>
+      <a href="/sitemap.xml">站点地图</a>
+      <a href="/llms.txt">llms.txt</a>
+      <span class="dot">·</span>
+      <span>Powered by <a href="https://hexo.io" target="_blank" rel="noopener">Hexo</a></span>
+    </p>
+    
+    <p class="footer-stats">
+      <span id="busuanzi_container_site_pv" style="display:none">总访问 <span id="busuanzi_value_site_pv"></span> 次</span>
+      <span id="busuanzi_container_site_uv" style="display:none">访客 <span id="busuanzi_value_site_uv"></span> 人</span>
+    </p>
+    
+  </div>
+</footer>
+
+<button class="to-top" id="to-top" type="button" aria-label="回到顶部" hidden>
+  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 14 6-6 6 6"/></svg>
+</button>
+
+<div class="search" id="search" role="dialog" aria-modal="true" aria-label="站内搜索" hidden>
+  <div class="search-backdrop" data-close></div>
+  <div class="search-panel">
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="search-input" type="search" placeholder="搜索文章标题和正文…" autocomplete="off" spellcheck="false" aria-label="搜索关键词">
+      <kbd>Esc</kbd>
+    </div>
+    <div class="search-status" id="search-status" aria-live="polite"></div>
+    <ul class="search-results" id="search-results"></ul>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox" hidden><img alt=""></div>
+
+
+<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+
+
+  <script src="/js/main.js?v=my9sgmj0" defer></script>
+</body>
+</html>

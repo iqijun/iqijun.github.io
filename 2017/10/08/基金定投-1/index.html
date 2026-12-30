@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>基金定投 | 骐骏的博客</title>
+<meta name="description" content="基金定投通过定期定额分批买入平滑收益曲线，更适合波动较大的指数基金，可放弃短期择时但需把握牛熊趋势；文章还介绍定期变额与均线、风险偏好、动态再平衡等智能定投策略及其优缺点。">
+<meta name="author" content="骐骏">
+
+<meta name="google-site-verification" content="l9PeDT2yGZvmri323P6l3gfVlPlCEqwLaGb5OdyE2WI">
+
+
+<meta name="msvalidate.01" content="34E0689AD344D914C2452BF6DF21D2C3">
+
+
+<meta name="baidu-site-verification" content="codeva-5ZxEYrkE4x">
+
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0a09" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://blog.full-stacker.com/2017/10/08/%E5%9F%BA%E9%87%91%E5%AE%9A%E6%8A%95-1/">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="骐骏的博客">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="基金定投">
+<meta property="og:description" content="基金定投通过定期定额分批买入平滑收益曲线，更适合波动较大的指数基金，可放弃短期择时但需把握牛熊趋势；文章还介绍定期变额与均线、风险偏好、动态再平衡等智能定投策略及其优缺点。">
+<meta property="og:url" content="https://blog.full-stacker.com/2017/10/08/%E5%9F%BA%E9%87%91%E5%AE%9A%E6%8A%95-1/">
+<meta property="og:image" content="https://blog.full-stacker.com/images/avatar.jpg">
+
+<meta property="article:published_time" content="2017-10-08T10:26:59.000Z">
+<meta property="article:modified_time" content="2017-10-08T10:27:45.000Z">
+<meta property="article:author" content="骐骏">
+
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="基金定投">
+<meta name="twitter:description" content="基金定投通过定期定额分批买入平滑收益曲线，更适合波动较大的指数基金，可放弃短期择时但需把握牛熊趋势；文章还介绍定期变额与均线、风险偏好、动态再平衡等智能定投策略及其优缺点。">
+<meta name="twitter:image" content="https://blog.full-stacker.com/images/avatar.jpg">
+
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"基金定投","description":"基金定投通过定期定额分批买入平滑收益曲线，更适合波动较大的指数基金，可放弃短期择时但需把握牛熊趋势；文章还介绍定期变额与均线、风险偏好、动态再平衡等智能定投策略及其优缺点。","datePublished":"2017-10-08T10:26:59.000Z","dateModified":"2017-10-08T10:27:45.000Z","author":{"@type":"Person","name":"骐骏","url":"https://blog.full-stacker.com"},"publisher":{"@type":"Person","name":"骐骏","url":"https://blog.full-stacker.com"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://blog.full-stacker.com/2017/10/08/%E5%9F%BA%E9%87%91%E5%AE%9A%E6%8A%95-1/"},"url":"https://blog.full-stacker.com/2017/10/08/%E5%9F%BA%E9%87%91%E5%AE%9A%E6%8A%95-1/","image":"https://blog.full-stacker.com/images/avatar.jpg","inLanguage":"zh-CN","keywords":"基金定投, 智能定投, 定期变额"}</script>
+
+
+<link rel="icon" href="/favicon.ico">
+<link rel="alternate" type="application/atom+xml" title="骐骏的博客" href="/atom.xml">
+<link rel="alternate" type="text/markdown" title="llms.txt" href="/llms.txt">
+
+
+<script>(function(){try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.dataset.theme=t}catch(e){}})()</script>
+
+
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-webfont@1.7.0/style.css" media="print" onload="this.media='all'">
+
+<link rel="stylesheet" href="/css/main.css?v=my9sgmj0">
+
+
+<style>:root{--font-heading:"LXGW WenKai Screen",var(--font-heading-fallback)}</style>
+
+<script>window.__QJ={"root":"/","search":"/search.xml","utterances":{"repo":"iqijun/iqijun.github.io","issueTerm":"pathname"}}</script>
+
+<script>
+(function () {
+  if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') return;
+  
+  var googleId = "GTM-WWGNZB77";
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+  window.gtag('js', new Date());
+  var ga = document.createElement('script');
+  ga.async = true;
+  
+  ga.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(googleId);
+  
+  document.head.appendChild(ga);
+  
+  
+  var baiduId = "512e75c4fc0966bc5bcd6fe659edc316";
+  window._hmt = window._hmt || [];
+  var hm = document.createElement('script');
+  hm.async = true;
+  hm.src = 'https://hm.baidu.com/hm.js?' + encodeURIComponent(baiduId);
+  document.head.appendChild(hm);
+  
+})();
+</script>
+
+
+<meta name="generator" content="Hexo 8.1.1"></head>
+<body class="is-post">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header" id="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="骐骏的博客">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">骐骏的博客</span>
+    </a>
+
+    <nav class="nav" id="nav" aria-label="主导航">
+      
+        <a class="nav-link" href="/">首页</a>
+      
+        <a class="nav-link" href="/archives/">归档</a>
+      
+        <a class="nav-link" href="/categories/">分类</a>
+      
+        <a class="nav-link" href="/tags/">标签</a>
+      
+        <a class="nav-link" href="/about/">关于</a>
+      
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn" id="search-open" type="button" aria-label="搜索（按 / 键）" title="搜索（/）">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </button>
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="切换深色模式" title="切换深色模式">
+        <svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="菜单" aria-expanded="false" aria-controls="nav">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+</header>
+
+  <main id="main" class="site-main">
+    
+<article class="post">
+  <header class="container post-header">
+    
+    <div class="post-crumb">
+      <a href="/">首页</a><span class="sep">/</span><a href="/categories/%E7%90%86%E8%B4%A2%E5%B0%8F%E7%9F%A5%E8%AF%86/">理财小知识</a>
+    </div>
+    
+    <h1 class="post-title">基金定投</h1>
+
+    <div class="post-meta">
+      <time datetime="2017-10-08T10:26:59.000Z">2017-10-08</time>
+      
+      <span class="dot">·</span><span>454 字</span>
+      <span class="dot">·</span><span>2 分钟阅读</span>
+      
+        <span class="dot">·</span><span id="busuanzi_container_page_pv" style="display:none">阅读 <span id="busuanzi_value_page_pv"></span></span>
+      
+    </div>
+
+    
+      <p class="post-lede">基金定投通过定期定额分批买入平滑收益曲线，更适合波动较大的指数基金，可放弃短期择时但需把握牛熊趋势；文章还介绍定期变额与均线、风险偏好、动态再平衡等智能定投策略及其优缺点。</p>
+    
+
+    
+    <ul class="tag-list">
+      
+        <li><a class="chip" href="/tags/%E5%9F%BA%E9%87%91%E5%AE%9A%E6%8A%95/">#基金定投</a></li>
+      
+        <li><a class="chip" href="/tags/%E6%99%BA%E8%83%BD%E5%AE%9A%E6%8A%95/">#智能定投</a></li>
+      
+        <li><a class="chip" href="/tags/%E5%AE%9A%E6%9C%9F%E5%8F%98%E9%A2%9D/">#定期变额</a></li>
+      
+    </ul>
+    
+  </header>
+
+  <div class="container post-layout">
+    <div class="post-main">
+      <div class="prose" id="post-content"><ol>
+<li>定投的基本概念
+
+<ol>
+<li>定期定额投资</li>
+</ol></li>
+<li>定投的好处：通过定投，不停的分批次小额买入基金，使基金的收益曲线更接近宏观经济的走势，收益曲线更加平滑</li>
+<li>基金定投是使剧烈波动的基金收益变的平滑，因此波动比较的小的基金，如债券型基金，货币基金不适合做定投</li>
+<li>定投优先选择指数基金</li>
+<li>基金定投只是放弃了短期择时，而不能放弃牛熊大趋势的择时。</li>
+<li>定期变额策略定投：
+
+<ol>
+<li>定投金额的变化规则</li>
+<li>金额变化，操作起来更麻烦</li>
+</ol></li>
+<li>定投频率越高，曲线越平滑</li>
+<li>智能定投：
+
+<ol>
+<li>为实现越跌投越多的策略，智能定投运用的策略包括：均线策略，风险偏好策略，动态再平衡策略</li>
+<li>均线策略:利用均线设置变额的梯度标准，均线低于目标均线多少比例，定投金额就增加多少比例；
+
+<ol>
+<li>蚂蚁财富的慧定投就是这种策略；</li>
+<li>缺点：
+
+<ol>
+<li>没有充分考虑到定投开始时指数点位因素</li>
+<li>没有解决止盈问题</li>
+</ol></li>
+</ol></li>
+<li>风险偏好型策略智投：
+
+<ol>
+<li>根据投资者的风险承受能力和投资时长智能匹配基金类别和配置比例</li>
+<li>招商银行的摩羯智投使用这种策略</li>
+<li>缺点：
+
+<ol>
+<li>门槛较高</li>
+<li>推送给投资者的主要是主动型基金</li>
+</ol></li>
+</ol></li>
+<li>动态再平衡策略
+
+<ol>
+<li>选择关联度不大或负相关的基金构建基金组合</li>
+<li>蛋卷基金的蛋定投</li>
+<li>二八轮动不适合来回震动行情</li>
+</ol></li>
+</ol></li>
+</ol></div>
+
+      <footer class="post-footer">
+        
+        <p class="post-actions">
+          <a class="btn-ghost" href="/2017/10/08/%E5%9F%BA%E9%87%91%E5%AE%9A%E6%8A%95-1/index.md" download="基金定投.md">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>
+            下载 Markdown
+          </a>
+        </p>
+        
+
+        
+        
+
+        
+        <nav class="post-nav" aria-label="上下篇">
+          
+            <a class="post-nav-item prev" href="/2017/10/26/python%E5%BF%AB%E9%80%9F%E5%AD%A6%E4%B9%A0-1/" rel="prev">
+              <span class="label">← 上一篇</span><span class="name">python快速学习</span>
+            </a>
+          
+          
+            <a class="post-nav-item next" href="/2017/10/08/%E5%9F%BA%E9%87%91%E5%A5%97%E7%89%A2%E4%BA%86%E6%80%8E%E4%B9%88%E5%8A%9E-1/" rel="next">
+              <span class="label">下一篇 →</span><span class="name">基金套牢了怎么办</span>
+            </a>
+          
+        </nav>
+        
+
+        
+<section class="comments" id="comments" aria-label="评论">
+  <h2 class="comments-title">评论</h2>
+  <div id="utterances-host" class="utterances-host">
+    <noscript>启用 JavaScript 后才能查看评论。</noscript>
+  </div>
+</section>
+
+
+      </footer>
+    </div>
+
+    
+  </div>
+</article>
+
+  </main>
+  <footer class="site-footer">
+  <div class="container footer-inner">
+    <p>
+      © 2016 – 2026
+      骐骏
+      
+    </p>
+    <p class="footer-links">
+      <a href="/atom.xml">RSS</a>
+      <a href="/sitemap.xml">站点地图</a>
+      <a href="/llms.txt">llms.txt</a>
+      <span class="dot">·</span>
+      <span>Powered by <a href="https://hexo.io" target="_blank" rel="noopener">Hexo</a></span>
+    </p>
+    
+    <p class="footer-stats">
+      <span id="busuanzi_container_site_pv" style="display:none">总访问 <span id="busuanzi_value_site_pv"></span> 次</span>
+      <span id="busuanzi_container_site_uv" style="display:none">访客 <span id="busuanzi_value_site_uv"></span> 人</span>
+    </p>
+    
+  </div>
+</footer>
+
+<button class="to-top" id="to-top" type="button" aria-label="回到顶部" hidden>
+  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 14 6-6 6 6"/></svg>
+</button>
+
+<div class="search" id="search" role="dialog" aria-modal="true" aria-label="站内搜索" hidden>
+  <div class="search-backdrop" data-close></div>
+  <div class="search-panel">
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="search-input" type="search" placeholder="搜索文章标题和正文…" autocomplete="off" spellcheck="false" aria-label="搜索关键词">
+      <kbd>Esc</kbd>
+    </div>
+    <div class="search-status" id="search-status" aria-live="polite"></div>
+    <ul class="search-results" id="search-results"></ul>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox" hidden><img alt=""></div>
+
+
+<script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+
+
+  <script src="/js/main.js?v=my9sgmj0" defer></script>
+</body>
+</html>

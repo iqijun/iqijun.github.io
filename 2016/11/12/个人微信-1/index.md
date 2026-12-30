@@ -1,0 +1,7 @@
+# 个人微信
+
+欢迎添加我的个人微信与我联系，微信号：iqijun
+
+长按图片即可自动识别二维码：
+
+[caption id="attachment_119" align="alignnone" width="360"]<a href="http://www.full-stacker.com/wp-content/uploads/2016/11/iqijun微信二维码.jpg"><img class="size-sup_wechat_big wp-image-119" src="http://www.full-stacker.com/wp-content/uploads/2016/11/iqijun微信二维码-360x200.jpg" alt="长按可自动识别哦！" width="360" height="200" /></a> 长按可自动识别哦！[/caption]
